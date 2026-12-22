@@ -15,8 +15,12 @@ fs.rmSync(TMP, { recursive: true, force: true });
 const clone = (repo, branch, dir) =>
   execFileSync('git', ['clone', '-q', '--depth', '1', '--branch', branch, `${OWNER}/${repo}`, dir], { stdio: 'inherit' });
 
+// ALLURE_NO_ANALYTICS keeps Allure's own Google Analytics tag out of the reports.
 const report = (inputs, name) =>
-  execFileSync('npx', ['allure', 'generate', ...inputs, '--clean', '-o', `public/reports/${name}`], { stdio: 'inherit' });
+  execFileSync('npx', ['allure', 'generate', ...inputs, '--clean', '-o', `public/reports/${name}`], {
+    stdio: 'inherit',
+    env: { ...process.env, ALLURE_NO_ANALYTICS: '1' },
+  });
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
