@@ -34,6 +34,10 @@ npm test          # accessibility, links, small-screen layout, the scenario view
 
 The results on the Playwright, WebdriverIO and Swagger to Postman pages are written in the page with their run date. Update them when those change.
 
+## Test reports
+
+`npm run results` builds an Allure report per project from the results its CI publishes: the `ci-android-results` and `ci-ios-results` branches of the mobile repo, and the `ci-results` branch of the others. The Reports page lists each one with its pass count and date. A project with no published results links to its CI runs instead.
+
 ## Hosting
 
 `.github/workflows/deploy.yml` builds and tests the site on every push and once a day, then deploys `main` to GitHub Pages. It deploys only once Pages is on: **Settings, Pages, Source: GitHub Actions**.

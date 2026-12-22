@@ -1,14 +1,14 @@
 ---
 import Project from '../../layouts/Project.astro';
-import { url, hasReport } from '../../data/site.js';
+import { report } from '../../data/site.js';
 const repo = 'https://github.com/taona89/wdio_boilerplate';
 const run = 'https://github.com/taona89/wdio_boilerplate/actions/runs/51033419562';
-const report = hasReport('webdriverio');
+const latest = report('webdriverio');
 ---
 <Project title="WebdriverIO boilerplate" repo={repo}
   description="A web test framework with self-healing locators, screenshot checks and a selector recorder."
   lead="A web test framework that keeps running when a selector breaks, and tells you which one to fix."
-  action={report ? 'Open the full test report' : 'View the test run'} actionUrl={report ? url('reports/webdriverio/index.html') : run}>
+  action={latest ? 'Open the Allure report' : 'View the test run'} actionUrl={latest ? latest.url : run}>
   <div slot="feature">
     <h2>A broken selector, healed</h2>
     <div class="pair">

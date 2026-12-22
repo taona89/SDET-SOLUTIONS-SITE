@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = ['', 'projects/mobile', 'projects/swagger-to-postman', 'projects/webdriverio', 'projects/playwright'];
+const pages = ['', 'reports', 'projects/mobile', 'projects/swagger-to-postman', 'projects/webdriverio', 'projects/playwright'];
 
 for (const path of pages) {
   test.describe(`/${path}`, () => {

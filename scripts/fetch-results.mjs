@@ -55,11 +55,18 @@ for (const platform of ['android', 'ios']) {
 fs.writeFileSync('src/data/mobile.json', JSON.stringify(mobile, null, 2) + '\n');
 report(inputs, 'mobile');
 
-// The WebdriverIO repo publishes ci-results from its default branch once its CI is merged.
-try {
-  const dir = path.join(TMP, 'wdio');
-  clone('wdio_boilerplate', 'ci-results', dir);
-  report([path.join(dir, 'allure-results')], 'webdriverio');
-} catch {
-  console.warn('No WebdriverIO results published yet: its report is left out');
+// These repos publish a ci-results branch from their default branch. One without it is left out.
+for (const [repo, name] of [
+  ['playwright_boilerplate', 'playwright'],
+  ['wdio_boilerplate', 'webdriverio'],
+  ['swagger-to-postman-mcp', 'swagger-to-postman'],
+]) {
+  const dir = path.join(TMP, name);
+  const branch = execFileSync('git', ['ls-remote', '--heads', `${OWNER}/${repo}`, 'ci-results'], { encoding: 'utf8' });
+  if (!branch) {
+    console.warn(`${repo} has published no results yet: its report is left out`);
+    continue;
+  }
+  clone(repo, 'ci-results', dir);
+  report([path.join(dir, 'allure-results')], name);
 }

@@ -1,7 +1,8 @@
 ---
 import Project from '../../layouts/Project.astro';
-import { url } from '../../data/site.js';
+import { url, report } from '../../data/site.js';
 const repo = 'https://github.com/taona89/swagger-to-postman-mcp';
+const latest = report('swagger-to-postman');
 ---
 <Project title="Swagger to Postman" repo={repo}
   description="An MCP server and command-line tool that turns an API spec into a runnable Postman test suite."
@@ -53,6 +54,7 @@ pm.test("[CONTRACT] Response body matches
   </div></section>
   <section><h2>The evidence</h2><div>
     <p>The repo’s 61 tests run the generated suites against a mock API. They must pass when it behaves and fail when it is deliberately broken. <a href={`${repo}/actions`}>CI</a> runs them on Linux, Windows and macOS.</p>
+    {latest && <p><a href={latest.url}>Open the Allure report</a></p>}
   </div></section>
   <section><h2>A hard lesson</h2><div>
     <p>A spec is untrusted input. Text inside one could have ended up as code in a generated test, or steered the assistant reading it. Version 2 embeds spec text only as data, and refuses scripts that try to send their own requests.</p>

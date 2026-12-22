@@ -1,13 +1,15 @@
 ---
 import Project from '../../layouts/Project.astro';
 import Types from '../../components/Types.astro';
+import { report } from '../../data/site.js';
 const repo = 'https://github.com/taona89/playwright_boilerplate';
 const run = 'https://github.com/taona89/playwright_boilerplate/actions/runs/51034316895';
+const latest = report('playwright');
 ---
 <Project title="Playwright boilerplate" repo={repo}
   description="A Playwright starting point that already covers UI, API, accessibility, visual and BDD tests."
   lead="A starting point that already covers UI, API, accessibility, visual and BDD tests."
-  action="View the test run" actionUrl={run}>
+  action={latest ? 'Open the Allure report' : 'View the test run'} actionUrl={latest ? latest.url : run}>
   <div slot="feature"><h2>What the 112 tests cover</h2><Types /></div>
 
   <section><h2>The problem</h2><div>

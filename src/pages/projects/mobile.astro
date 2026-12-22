@@ -2,14 +2,14 @@
 import Project from '../../layouts/Project.astro';
 import Phones from '../../components/Phones.astro';
 import mobile from '../../data/mobile.json';
-import { url, day, hasReport } from '../../data/site.js';
+import { day, report } from '../../data/site.js';
 const repo = 'https://github.com/taona89/wdio-mobile-api-demo';
-const report = hasReport('mobile');
+const latest = report('mobile');
 ---
 <Project title="Mobile and API suite" repo={repo}
   description="One set of BDD scenarios that passes on Android and iOS, and an API suite that found eight payloads that crash the server."
   lead="One set of BDD scenarios that passes on Android and iOS, and an API suite that finds real defects."
-  action={report ? 'Open the full test report' : 'View the latest iOS run'} actionUrl={report ? url('reports/mobile/index.html') : mobile.ios.url}>
+  action={latest ? 'Open the Allure report' : 'View the latest iOS run'} actionUrl={latest ? latest.url : mobile.ios.url}>
   <div slot="feature" class="panel"><h2>The same scenario on both platforms</h2><Phones /></div>
 
   <section><h2>The problem</h2><div>
