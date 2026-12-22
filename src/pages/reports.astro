@@ -4,10 +4,10 @@ import CiTag from '../components/CiTag.astro';
 import { me, day, report } from '../data/site.js';
 
 const projects = [
+  { name: 'Playwright boilerplate', id: 'playwright', repo: 'playwright_boilerplate', shows: 'UI, API, accessibility, visual and BDD tests, by browser.' },
   { name: 'Mobile and API suite', id: 'mobile', repo: 'wdio-mobile-api-demo', shows: 'The Android and iOS runs, with each scenario’s steps and a screenshot.' },
   { name: 'Swagger to Postman', id: 'swagger-to-postman', repo: 'swagger-to-postman-mcp', shows: 'The tool’s own tests, grouped by area.' },
   { name: 'WebdriverIO boilerplate', id: 'webdriverio', repo: 'wdio_boilerplate', shows: 'Login and self-healing scenarios, with a screenshot of each result.' },
-  { name: 'Playwright boilerplate', id: 'playwright', repo: 'playwright_boilerplate', shows: 'UI, API, accessibility, visual and BDD tests, by browser.' },
 ].map((p) => ({ ...p, latest: report(p.id), runs: `${me.github}/${p.repo}/actions` }));
 ---
 <Base title="Test reports, by Taona Gahadzikwa" description="The latest Allure report from each project’s CI, with every test, step and screenshot.">

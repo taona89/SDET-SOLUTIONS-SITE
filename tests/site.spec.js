@@ -38,3 +38,9 @@ test('choosing a scenario changes the steps and both phones', async ({ page }) =
     await expect.poll(() => shot.evaluate((i) => i.naturalWidth)).toBeGreaterThan(0);
   }
 });
+
+test('the AI section comes first, with its picture', async ({ page }) => {
+  await page.goto('');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Free AI picks the tests each change needs');
+  await expect(page.getByRole('img', { name: /free AI model reads the change/ })).toBeInViewport();
+});

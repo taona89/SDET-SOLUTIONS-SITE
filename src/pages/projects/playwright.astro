@@ -1,5 +1,6 @@
 ---
 import Project from '../../layouts/Project.astro';
+import AiPicture from '../../components/AiPicture.astro';
 import Types from '../../components/Types.astro';
 import { report } from '../../data/site.js';
 const repo = 'https://github.com/taona89/playwright_boilerplate';
@@ -13,17 +14,6 @@ const latest = report('playwright');
   action={latest ? 'Open the Allure report' : 'View the test run'} actionUrl={latest ? latest.url : run}>
   <div slot="feature"><h2>What the 112 tests cover</h2><Types /></div>
 
-  <section><h2>The problem</h2><div>
-    <p>New projects start with a login test and good intentions. Accessibility, visual and API checks are planned for later, and later rarely comes.</p>
-  </div></section>
-  <section><h2>What I built</h2><div>
-    <p>One framework with a worked example of each test type. Page objects are shared, so a BDD step and a plain test use the same code.</p>
-    <pre tabindex="0"><code>{`npm run test:smoke     # quick check, Chromium
-npm run test:a11y      # accessibility, axe-core
-npm run test:visual    # screenshot comparison
-npm run test:api       # no browser needed
-npm run test:bdd       # Gherkin scenarios`}</code></pre>
-  </div></section>
   <section id="ai"><h2>AI picks the tests</h2><div>
     <p>On a pull request, an open AI model reads the change and names the methods, selectors or values it alters. Code tracing then finds the tests that reach them, and only those run. The full suite still runs after the merge.</p>
     <p>The model runs in Docker beside the tests, so it needs no API key and costs nothing per run. The same command works on a laptop:</p>
@@ -34,6 +24,18 @@ npm run test:bdd       # Gherkin scenarios`}</code></pre>
       <li>If the model fails, every test that could be affected runs</li>
     </ul>
     <p>My first version asked the AI about every test. It missed some and took up to seven minutes. Asking it one small question, and leaving the rest to exact code, fixed both. This suite is small enough that picking saves no time yet; the gain comes with suites that take far longer to run.</p>
+    <div class="ai-figure"><AiPicture /></div>
+  </div></section>
+  <section><h2>The problem</h2><div>
+    <p>New projects start with a login test and good intentions. Accessibility, visual and API checks are planned for later, and later rarely comes.</p>
+  </div></section>
+  <section><h2>What I built</h2><div>
+    <p>One framework with a worked example of each test type. Page objects are shared, so a BDD step and a plain test use the same code.</p>
+    <pre tabindex="0"><code>{`npm run test:smoke     # quick check, Chromium
+npm run test:a11y      # accessibility, axe-core
+npm run test:visual    # screenshot comparison
+npm run test:api       # no browser needed
+npm run test:bdd       # Gherkin scenarios`}</code></pre>
   </div></section>
   <section><h2>The evidence</h2><div>
     <p>All 100 tests and 12 BDD scenarios pass on Linux, <a href={run}>run on 22 December 2026</a>. The UI tests cover Chromium, Firefox, WebKit and a mobile Chrome profile.</p>
@@ -50,3 +52,6 @@ npx playwright install --with-deps
 npm test`}</code></pre>
   </div></section>
 </Project>
+<style>
+  .ai-figure { max-width: 620px; }
+</style>

@@ -1,21 +1,39 @@
 ---
 import Base from '../layouts/Base.astro';
+import AiPicture from '../components/AiPicture.astro';
 import Phones from '../components/Phones.astro';
 import CiTag from '../components/CiTag.astro';
 import Types from '../components/Types.astro';
 import { me, url } from '../data/site.js';
 import mobile from '../data/mobile.json';
 ---
-<Base title="Taona Gahadzikwa, test automation" description="Open-source test automation projects for mobile, web and API, plus AI tooling for testers. Each one links to a real test run.">
-  <div class="hero">
+<Base title="Taona Gahadzikwa, test automation" description="A free AI model in Docker picks the tests each change needs. Open-source test automation for web, mobile and API, each with real test runs.">
+  <div class="hero" id="ai">
+    <div class="wrap">
+      <div class="pitch">
+        <h1>Free AI picks the tests each change needs</h1>
+        <p>I’m Taona, a test automation engineer in Cape Town with 15+ years in QA. This is my latest project: an open AI model reads a code change in Docker, and only the tests it affects run.</p>
+        <ul>
+          <li><strong>No API key.</strong> The model runs beside the tests, so there’s no account and no cost per run.</li>
+          <li><strong>Checked, not trusted.</strong> Across 12 known changes it found all 77 affected tests.</li>
+          <li><strong>A safety net.</strong> The full suite still runs after every merge.</li>
+        </ul>
+        <pre tabindex="0"><code>docker compose run --rm tests</code></pre>
+        <p class="links"><a class="button" href={url('projects/playwright#ai')}>See how it works</a> <a href="https://github.com/taona89/playwright_boilerplate/actions/runs/51054390900">Open the real run</a></p>
+      </div>
+      <AiPicture />
+    </div>
+  </div>
+
+  <section id="viewer">
     <div class="wrap">
       <div class="intro">
-        <h1>Test automation you can check for yourself</h1>
-        <p>I’m Taona, a test automation engineer in Cape Town with 15+ years in QA. Each project here is open source and links to its own test run. Start with this one: pick a scenario and see the same test on Android and iOS.</p>
+        <h2>Test automation you can check for yourself</h2>
+        <p>Every project here is open source and links to its own test runs. Pick a scenario and see the same test on Android and iOS.</p>
       </div>
       <Phones />
     </div>
-  </div>
+  </section>
 
   <section id="pipeline">
     <div class="wrap">
@@ -26,7 +44,7 @@ import mobile from '../data/mobile.json';
       </div>
       <ol>
         <li><strong>Test code changes</strong>A push or pull request to the project’s repo.</li>
-        <li><strong>CI runs the suite</strong>GitHub Actions, on fresh Linux, macOS or Windows machines.</li>
+        <li><strong>CI runs the suite</strong>GitHub Actions, on fresh machines. For Playwright pull requests, AI picks which tests.</li>
         <li><strong>Results are published</strong>Allure results, with steps and any screenshots.</li>
         <li><strong>This site rebuilds</strong>Checked every hour: new reports, dates and CI status.</li>
       </ol>
@@ -36,6 +54,14 @@ import mobile from '../data/mobile.json';
   <section id="projects">
     <div class="wrap">
       <h2>Projects</h2>
+      <article>
+        <div>
+          <h3><a href={url('projects/playwright')}>Playwright boilerplate</a><CiTag id="playwright" name="Playwright boilerplate" /></h3>
+          <p>A starting point that already covers UI, API, accessibility, visual and BDD tests. On each pull request, a free AI model picks the tests the change needs.</p>
+          <p class="stack">Playwright, Docker, Ollama, axe-core, JavaScript</p>
+        </div>
+        <Types />
+      </article>
       <article>
         <div>
           <h3><a href={url('projects/mobile')}>Mobile and API suite</a><CiTag id="mobile" name="Mobile and API suite" /></h3>
@@ -69,14 +95,6 @@ Scripts: 82/82 compile</code></pre>
 broken  [data-test="login-button"]
 used    #login-button</code></pre>
       </article>
-      <article>
-        <div>
-          <h3><a href={url('projects/playwright')}>Playwright boilerplate</a><CiTag id="playwright" name="Playwright boilerplate" /></h3>
-          <p>A starting point that already covers UI, API, accessibility, visual and BDD tests. On each pull request, a free AI model picks the tests the change needs.</p>
-          <p class="stack">Playwright, Docker, Ollama, axe-core, JavaScript</p>
-        </div>
-        <Types />
-      </article>
     </div>
   </section>
 
@@ -92,19 +110,24 @@ used    #login-button</code></pre>
   </section>
 </Base>
 <style>
-  .hero { background: var(--cobalt); color: #fff; padding-block: clamp(24px, 4vw, 48px) clamp(40px, 6vw, 72px); }
-  .intro { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 2fr); gap: 16px 32px; align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
-  .intro p { font-size: 1.1rem; }
+  .hero { background: var(--cobalt); color: #fff; padding-block: clamp(20px, 3vw, 36px) clamp(40px, 6vw, 72px); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px 56px; align-items: center; }
+  .pitch > * + * { margin-top: 20px; }
+  .pitch > p { font-size: 1.1rem; }
+  .pitch ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+  .pitch pre { background: var(--deep); font-size: 16px; }
+  #viewer { background: var(--deep); color: #fff; padding-block: clamp(44px, 6vw, 72px); }
+  .intro { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 2fr); gap: 16px 32px; align-items: end; margin-bottom: clamp(28px, 4vw, 44px); }
   #pipeline { background: var(--peach); padding-block: clamp(44px, 6vw, 72px); }
   #pipeline .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; align-items: center; }
   #pipeline p { margin-top: 16px; }
   #pipeline .links { margin-top: 24px; }
-  ol { list-style: none; padding: 0; counter-reset: step; }
-  li { counter-increment: step; position: relative; padding: 0 0 24px 56px; line-height: 1.45; }
-  li:last-child { padding-bottom: 0; }
-  li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--cobalt); color: #fff; font-weight: 700; z-index: 1; }
-  li:not(:last-child)::after { content: ''; position: absolute; left: 17px; top: 36px; bottom: 0; width: 2px; background: var(--cobalt); }
-  li strong { display: block; font-size: 1.15rem; }
+  #pipeline ol { list-style: none; padding: 0; counter-reset: step; }
+  #pipeline li { counter-increment: step; position: relative; padding: 0 0 24px 56px; line-height: 1.45; }
+  #pipeline li:last-child { padding-bottom: 0; }
+  #pipeline li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--cobalt); color: #fff; font-weight: 700; z-index: 1; }
+  #pipeline li:not(:last-child)::after { content: ''; position: absolute; left: 17px; top: 36px; bottom: 0; width: 2px; background: var(--cobalt); }
+  #pipeline li strong { display: block; font-size: 1.15rem; }
   #projects { padding-block: clamp(48px, 7vw, 88px); }
   article { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 56px; align-items: center; padding-block: 36px; border-bottom: 1px solid var(--line); }
   article:last-child { border: 0; padding-bottom: 0; }
@@ -121,5 +144,5 @@ used    #login-button</code></pre>
   #about .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); gap: 16px 40px; }
   #about p + p { margin-top: 16px; }
   #about .links { margin-top: 26px; }
-  @media (max-width: 820px) { .intro, article, #about .wrap, #pipeline .wrap { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 820px) { .hero .wrap, .intro, article, #about .wrap, #pipeline .wrap { grid-template-columns: minmax(0, 1fr); } }
 </style>
