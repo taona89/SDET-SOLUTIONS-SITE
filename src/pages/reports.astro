@@ -27,7 +27,7 @@ const projects = [
           <div class="result">
             <p><strong>{p.latest.passed} of {p.latest.total} pass</strong> {day(p.latest.date)}</p>
             <span class="bar" aria-hidden="true"><span style={`width:${(p.latest.passed / p.latest.total) * 100}%`}></span></span>
-            <p class="links"><a class="button" href={p.latest.url} aria-label={`Open the ${p.name} report`}>Open the report</a> <a href={p.runs} aria-label={`CI runs for ${p.name}`}>CI runs</a></p>
+            <p class="links"><a class="button" href={p.latest.url} aria-label={`Open the report for ${p.name}`}>Open the report</a> <a href={p.runs} aria-label={`CI runs for ${p.name}`}>CI runs</a></p>
           </div>
         ) : (
           <div class="result">
