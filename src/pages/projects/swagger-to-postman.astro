@@ -47,7 +47,7 @@ const latest = report('swagger-to-postman');
       </tbody>
     </table></div>
     <p>A failed case is a difference between the spec and the server. Some are bugs; others need better test data than a spec can give. One Gitea error also exposed a database column name.</p>
-    <p>The repo’s own 112 tests run the generated suites against mock APIs. They must pass when the API behaves and fail when it is deliberately broken. <a href={`${repo}/actions`}>CI</a> runs them on Linux, Windows and macOS.</p>
+    <p>The repo’s own tests, more than 110 of them, run the generated suites against mock APIs. They must pass when the API behaves and fail when it is deliberately broken. <a href={`${repo}/actions`}>CI</a> runs them on Linux, Windows and macOS.</p>
     {latest && <p><a href={latest.url}>Open the Allure report</a></p>}
   </div></section>
   <section><h2>A hard lesson</h2><div>
