@@ -50,7 +50,7 @@ GitHub pauses scheduled workflows after 60 days without activity in a repo. If t
 
 ## Visits
 
-The site can measure visits and email a report each morning at 7:00 South African time. It is off while `src/data/visits.json` holds no address. See [visits/README.md](visits/README.md).
+The site can measure visits and email a report each morning at 7:00 South African time. The address it sends to is in `src/data/visits.json`; leave that empty to turn it off. See [visits/README.md](visits/README.md).
 
 ## Hosting
 
