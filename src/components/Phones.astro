@@ -13,7 +13,7 @@ const shots = scenarios.map((s) => ({ ...s, android: url(`shots/android/${s.shot
       ))}
     </div>
     <ol aria-live="polite">{first.steps.map((s) => <li>{s}</li>)}</ol>
-    <p class="note">Screenshots from <a href={mobile.android.url}>the Android run</a> and <a href={mobile.ios.url}>the iOS run</a> of {day(mobile.ios.date)}. {mobile.ios.passed} of {mobile.ios.total} scenarios passed on each.</p>
+    <p class="note">Screenshots from <a href={mobile.android.url}>the Android run</a> of {day(mobile.android.date)} ({mobile.android.passed} of {mobile.android.total} scenarios passed) and <a href={mobile.ios.url}>the iOS run</a> of {day(mobile.ios.date)} ({mobile.ios.passed} of {mobile.ios.total} passed).</p>
   </div>
   {['android', 'ios'].map((p) => (
     <figure class={p}>
