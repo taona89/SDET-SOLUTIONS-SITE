@@ -5,59 +5,53 @@ const repo = 'https://github.com/taona89/swagger-to-postman-mcp';
 const latest = report('swagger-to-postman');
 ---
 <Project id="swagger-to-postman" title="Swagger to Postman" repo={repo}
-  description="An MCP server and command-line tool that turns an API spec into a runnable Postman test suite."
-  lead="An MCP server and command-line tool that turns an API spec into a runnable Postman suite."
-  action="Download a generated suite" actionUrl={url('samples/Restful_Booker_Negative.postman_collection.json')}>
+  description="An MCP server and command-line tool that turns an API spec into one Postman collection, Excel test data and a results report."
+  lead="An MCP server and command-line tool that turns an API spec into one Postman collection, driven by test data in Excel, with a report anyone can read."
+  action="Open a real results report" actionUrl={url('samples/Restful_Booker_results.html')}>
   <div slot="feature">
-    <h2>From spec to tests</h2>
-    <div class="pair">
-      <div><h3>The spec says</h3>
-        <pre tabindex="0"><code>{`"/booking": {
-  "post": {
-    "summary": "CreateBooking",
-    "responses": {
-      "200": { "description":
-        "Booking created" },
-      "400": { "description":
-        "Bad request - invalid body" },
-      "422": { "description":
-        "... missing required fields" }
-    }
-  }
-}`}</code></pre></div>
-      <div><h3>The tool writes</h3>
-        <pre tabindex="0"><code>{`pm.test("[POSITIVE] POST /booking returns 200",
-  function () {
-    pm.expect(pm.response.code)
-      .to.be.oneOf([200]);
-});
-
-pm.test("[CONTRACT] Response body matches
-  the documented schema", function () {
-    pm.response.to.have
-      .jsonSchema(documented.schema);
-});`}</code></pre></div>
-    </div>
-    <p class="after">Both excerpts are shortened. The full output for this spec: <a href={url('samples/Restful_Booker_Positive.postman_collection.json')} download>8 positive requests</a>, <a href={url('samples/Restful_Booker_Negative.postman_collection.json')} download>45 negative requests</a>, <a href={url('samples/Restful_Booker_environment.json')} download>the environment</a> and <a href={url('samples/Restful_Booker_BDD.feature')} download>BDD scenarios</a>.</p>
+    <h2>Each row is a test</h2>
+    <div class="cases" tabindex="0" role="region" aria-label="Sample test data"><table>
+      <thead><tr><th>Case</th><th>Request</th><th>Scenario</th><th>totalprice</th><th>Expected</th><th>Restful Booker answered</th></tr></thead>
+      <tbody>
+        <tr><td>BOOKING-002</td><td>POST /booking</td><td>Valid request</td><td>111</td><td>200</td><td>200</td></tr>
+        <tr><td>BOOKING-006</td><td>POST /booking</td><td>Required price is missing</td><td><code>&lt;missing&gt;</code></td><td>400 or 422</td><td><strong>500, a server error</strong></td></tr>
+        <tr><td>BOOKING-011</td><td>POST /booking</td><td>Price is text</td><td><code>not_a_number</code></td><td>400 or 422</td><td><strong>200, bad data accepted</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p class="after">Three of the 49 cases it wrote for this API, run on 22 December 2026 against Restful Booker’s own server code. Download <a href={url('samples/Restful_Booker_test_data.xlsx')} download>the Excel test data</a>, <a href={url('samples/Restful_Booker.postman_collection.json')} download>the collection</a>, <a href={url('samples/Restful_Booker_test_data.json')} download>the data file for the runner</a>, <a href={url('samples/Restful_Booker_environment.json')} download>the environment</a> and <a href={url('samples/Restful_Booker_BDD.feature')} download>BDD scenarios</a>.</p>
   </div>
 
   <section><h2>The problem</h2><div>
     <p>Writing API tests from a spec is slow and repetitive, so negative cases get skipped. Asking an AI to write them freehand is quick, but the results vary and nobody has tested the tests.</p>
   </div></section>
   <section><h2>What I built</h2><div>
-    <p>Six tools an AI assistant can call, and a command line for everyone else. The assistant chooses what to generate; fixed code writes the tests, so the same spec gives the same suite.</p>
+    <p>Eight tools an AI assistant can call, and a command line for everyone else. The assistant chooses what to generate; fixed code writes the tests, so the same spec gives the same cases.</p>
     <ul>
-      <li>Negative tests change exactly one thing per request</li>
-      <li>Updates and deletes only touch records the run created</li>
-      <li>The server reads and writes only in folders you allow</li>
+      <li>One request per operation, and one row per test case. Anyone who can use Excel can add a case</li>
+      <li>Turn a value into a variable and it becomes a column in the test data</li>
+      <li>The data is checked before a run: good data must be valid, and bad data must really contain a fault</li>
+      <li>A server error fails every check of its case, even when it hides behind a 200</li>
+      <li>Database details in a response fail the case as a security fault</li>
+      <li>The report compares every response with the spec, field by field</li>
     </ul>
   </div></section>
   <section><h2>The evidence</h2><div>
-    <p>The repo’s 61 tests run the generated suites against a mock API. They must pass when it behaves and fail when it is deliberately broken. <a href={`${repo}/actions`}>CI</a> runs them on Linux, Windows and macOS.</p>
+    <p>I ran it against the real server software of four open-source APIs, installed locally rather than on a live service.</p>
+    <div class="cases plain" tabindex="0" role="region" aria-label="Results on four real servers"><table>
+      <thead><tr><th>API</th><th>Cases written</th><th>Ran</th><th>Passed</th><th>Server errors found</th></tr></thead>
+      <tbody>
+        <tr><td>Restful Booker</td><td>49</td><td>49</td><td>7</td><td>10</td></tr>
+        <tr><td>Qdrant</td><td>272</td><td>251</td><td>209</td><td>2</td></tr>
+        <tr><td>Meilisearch</td><td>436</td><td>417</td><td>332</td><td>0</td></tr>
+        <tr><td>Gitea</td><td>1,819</td><td>1,391</td><td>924</td><td>14</td></tr>
+      </tbody>
+    </table></div>
+    <p>A failed case is a difference between the spec and the server. Some are bugs; others need better test data than a spec can give. One Gitea error also exposed a database column name.</p>
+    <p>The repo’s own 112 tests run the generated suites against mock APIs. They must pass when the API behaves and fail when it is deliberately broken. <a href={`${repo}/actions`}>CI</a> runs them on Linux, Windows and macOS.</p>
     {latest && <p><a href={latest.url}>Open the Allure report</a></p>}
   </div></section>
   <section><h2>A hard lesson</h2><div>
-    <p>A spec is untrusted input. Text inside one could have ended up as code in a generated test, or steered the assistant reading it. Version 2 embeds spec text only as data, and refuses scripts that try to send their own requests.</p>
+    <p>My mock APIs agreed with me too easily. The first run against Qdrant called <code>POST /locks</code>, which locked the whole database and blocked every test after it. Actions on a whole system now stay off until you allow them.</p>
   </div></section>
   <section><h2>Run it</h2><div>
     <p>You need Node.js 22 or newer.</p>
@@ -65,6 +59,14 @@ pm.test("[CONTRACT] Response body matches
 cd swagger-to-postman-mcp
 npm ci
 node generate.js swagger/restful_booker.json ./generated`}</code></pre>
-    <p>The <a href={`${repo}#use-as-an-mcp-server`}>README</a> shows how to connect it to an AI assistant.</p>
+    <p>The <a href={`${repo}#use-as-an-mcp-server`}>README</a> shows how to run the suite, create the report and connect it to an AI assistant.</p>
   </div></section>
 </Project>
+<style>
+  .cases { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 720px; background: #fff; font-variant-numeric: tabular-nums; }
+  .plain table { min-width: 480px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid #d8d5e3; }
+  .plain th, .plain td { padding-left: 0; }
+  thead th { white-space: nowrap; }
+</style>

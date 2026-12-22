@@ -88,13 +88,14 @@ const mail = (subject) => `mailto:${me.email}?subject=${encodeURIComponent(subje
       <article>
         <div>
           <h3><a href={url('projects/swagger-to-postman')}>Swagger to Postman</a><CiTag id="swagger-to-postman" name="Swagger to Postman" /></h3>
-          <p>Give an AI assistant an API spec and get a runnable Postman suite back: happy paths, one-fault-at-a-time negative tests and contract checks.</p>
+          <p>Give an AI assistant an API spec and get back one Postman collection, test cases in Excel, and a report that checks every response against the spec.</p>
           <p class="stack">Model Context Protocol, Node.js, OpenAPI, Newman</p>
         </div>
-        <pre tabindex="0"><code>Positive requests: 8
-Negative requests: 45
-Coverage: 8/8 operations (positive)
-Scripts: 82/82 compile</code></pre>
+        <dl>
+          <div><dt>Real APIs tested</dt><dd>4 servers</dd></div>
+          <div><dt>Test cases written</dt><dd>2,576</dd></div>
+          <div><dt>Server errors found</dt><dd>26</dd></div>
+        </dl>
       </article>
       <article>
         <div>
