@@ -48,6 +48,10 @@ The CI balloon beside each title shows the last finished run on the project's de
 
 GitHub pauses scheduled workflows after 60 days without activity in a repo. If that happens, turn it back on in the Actions tab.
 
+## Visits
+
+The site can measure visits and email a report each morning at 7:00 South African time. It is off while `src/data/visits.json` holds no address. See [visits/README.md](visits/README.md).
+
 ## Hosting
 
 `.github/workflows/deploy.yml` builds and tests the site on every push, then deploys `main` to GitHub Pages. It deploys only once Pages is on: **Settings, Pages, Source: GitHub Actions**.

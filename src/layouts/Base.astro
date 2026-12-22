@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/familjen-grotesk';
 import { me, url } from '../data/site.js';
+import visits from '../data/visits.json';
 const { title, description } = Astro.props;
 const image = new URL(url('preview.png'), Astro.site);
 ---
@@ -30,6 +31,7 @@ const image = new URL(url('preview.png'), Astro.site);
         <nav aria-label="Main">
           <a href={url('#projects')}>Projects</a>
           <a href={url('reports')}>Reports</a>
+          <a href={url('#services')}>Services</a>
           <a href={url('#about')}>About</a>
           <a href={me.linkedin}>LinkedIn</a>
         </nav>
@@ -41,8 +43,10 @@ const image = new URL(url('preview.png'), Astro.site);
         <p>{me.name}, Cape Town</p>
         <p><a href={`mailto:${me.email}`}>{me.email}</a></p>
         <p><a href={me.linkedin}>LinkedIn</a> <a href={me.github}>GitHub</a></p>
+        {visits.to && <p id="visits-note" class="visits">This site measures visits: pages, time on each, device type and the site you came from. No cookies, names or IP addresses are stored.</p>}
       </div>
     </footer>
+    {visits.to && <script is:inline defer src={url('visits.js')} data-to={visits.to}></script>}
   </body>
 </html>
 
@@ -82,12 +86,13 @@ const image = new URL(url('preview.png'), Astro.site);
   .top a { text-decoration: none; padding-block: 8px; display: inline-block; }
   .top a:hover { text-decoration: underline; }
   .name { font-weight: 700; font-size: 1.1rem; }
-  nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 clamp(12px, 3.4vw, 20px); }
   .button { display: inline-block; background: var(--orange); color: var(--ink); font-weight: 650; text-decoration: none; padding: 11px 20px; border-radius: 8px; }
   .button:hover { background: #ff9152; }
   .links { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
   footer { background: var(--deep); color: #fff; margin-top: 0; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-block: 30px; }
+  .visits { flex-basis: 100%; max-width: none; font-size: 14px; color: #cdd5ff; }
   footer a + a { margin-left: 18px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>

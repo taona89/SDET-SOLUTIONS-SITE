@@ -44,3 +44,14 @@ test('the AI section comes first, with its picture', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Free AI picks the tests each change needs');
   await expect(page.getByRole('img', { name: /free AI model reads the change/ })).toBeInViewport();
 });
+
+test('the services section lists every service and three ways to get in touch', async ({ page }) => {
+  await page.goto('');
+  await page.getByRole('navigation').getByRole('link', { name: 'Services' }).click();
+  const section = page.locator('#services');
+  await expect(section.getByRole('heading', { name: 'SDET Consulting Services' })).toBeInViewport();
+  await expect(section.getByRole('listitem')).toHaveCount(7);
+  for (const name of ['Hire me for SDET consulting', 'Discuss an automation project', 'Request a technical demonstration']) {
+    await expect(section.getByRole('link', { name })).toHaveAttribute('href', /^mailto:taonagahadzikwa@gmail\.com\?subject=/);
+  }
+});

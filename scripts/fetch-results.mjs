@@ -26,8 +26,11 @@ function report(inputs, name) {
     .readFileSync(page, 'utf8')
     .replace(/<script\b[^>]*googletagmanager[^>]*><\/script>/g, '')
     .replace(/<script>(?:(?!<\/script>)[\s\S])*?gtag\((?:(?!<\/script>)[\s\S])*<\/script>/g, '');
+  const { to } = JSON.parse(fs.readFileSync('src/data/visits.json', 'utf8'));
+  const measure = to ? `<script defer src="../../visits.js" data-to="${to}"></script></body>` : '</body>';
   if (/googletagmanager|gtag\(/.test(html)) throw new Error(`Analytics left in ${page}`);
-  fs.writeFileSync(page, html);
+  if (!html.includes('</body>')) throw new Error(`${page} has no </body>`);
+  fs.writeFileSync(page, html.replace('</body>', measure));
 }
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

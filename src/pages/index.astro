@@ -6,6 +6,17 @@ import CiTag from '../components/CiTag.astro';
 import Types from '../components/Types.astro';
 import { me, url } from '../data/site.js';
 import mobile from '../data/mobile.json';
+
+const services = [
+  { name: 'Test automation framework development', proof: 'Playwright boilerplate', page: 'projects/playwright' },
+  { name: 'Legacy automation framework modernisation' },
+  { name: 'API and microservices test automation', proof: 'Swagger to Postman', page: 'projects/swagger-to-postman' },
+  { name: 'Mobile automation across Android and iOS', proof: 'Mobile and API suite', page: 'projects/mobile' },
+  { name: 'AI-powered test generation and maintenance', proof: 'WebdriverIO boilerplate', page: 'projects/webdriverio' },
+  { name: 'CI/CD quality engineering implementation', proof: 'AI test selection', page: 'projects/playwright#ai' },
+  { name: 'Test strategy and automation architecture' },
+];
+const mail = (subject) => `mailto:${me.email}?subject=${encodeURIComponent(subject)}`;
 ---
 <Base title="Taona Gahadzikwa, test automation" description="A free AI model in Docker picks the tests each change needs. Open-source test automation for web, mobile and API, each with real test runs.">
   <div class="hero" id="ai">
@@ -98,6 +109,23 @@ used    #login-button</code></pre>
     </div>
   </section>
 
+  <section id="services">
+    <div class="wrap">
+      <h2>SDET Consulting Services</h2>
+      <ul>
+        {services.map((s) => (
+          <li><strong>{s.name}</strong>{s.page && <a href={url(s.page)}>See it in {s.proof}</a>}</li>
+        ))}
+      </ul>
+      <p class="links">
+        <a class="button" href={mail('SDET consulting')}>Hire me for SDET consulting</a>
+        <a href={mail('Automation project')}>Discuss an automation project</a>
+        <a href={mail('Technical demonstration')}>Request a technical demonstration</a>
+      </p>
+      <p class="address">These open an email to {me.email}. You can also <a href={me.linkedin}>message me on LinkedIn</a>.</p>
+    </div>
+  </section>
+
   <section id="about">
     <div class="wrap">
       <h2>About me</h2>
@@ -140,9 +168,15 @@ used    #login-button</code></pre>
   dl div:last-child { border-radius: 0 0 10px 10px; }
   dl div + div { margin-top: 2px; }
   dd { margin: 0; font-weight: 700; white-space: nowrap; }
+  #services { background: var(--cobalt); color: #fff; padding-block: clamp(48px, 7vw, 80px); }
+  #services ul { list-style: none; padding: 0; margin-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+  #services li { padding-block: 16px; border-top: 1px solid #ffffff40; max-width: none; line-height: 1.4; }
+  #services li strong { display: block; font-size: 1.15rem; }
+  #services .links { margin-top: 32px; max-width: none; }
+  #services .address { margin-top: 18px; font-size: 15px; }
   #about { background: var(--peach); padding-block: clamp(48px, 7vw, 80px); }
   #about .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); gap: 16px 40px; }
   #about p + p { margin-top: 16px; }
   #about .links { margin-top: 26px; }
-  @media (max-width: 820px) { .hero .wrap, .intro, article, #about .wrap, #pipeline .wrap { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 820px) { .hero .wrap, .intro, article, #about .wrap, #pipeline .wrap, #services ul { grid-template-columns: minmax(0, 1fr); } }
 </style>
