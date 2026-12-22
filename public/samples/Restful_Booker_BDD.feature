@@ -1,332 +1,544 @@
-# Auto-generated BDD test cases from OpenAPI specification
-# API: Restful Booker v1.0.0
-# Specification-level scenarios: step definitions are not generated.
+# Written from the test data: one scenario per row, with the same case id.
+# Step definitions are not generated.
 
-Feature: Booking
-  As an API consumer
-  I want to interact with the Booking endpoints
-  So that I can manage booking resources
+Feature: Restful Booker
 
-  Background:
-    Given the API base URL is configured
+  # Booking
 
-  @positive @get
-  Scenario: Successfully list booking (GET /booking)
+  @BOOKING-001 @positive @get
+  Scenario: BOOKING-001 GET /booking - valid request
     Given I am authenticated
-    When I send a GET request to "/booking"
+    When I send "GET /booking" with its default data
     Then the response status code should be 200
-    And the response body should match the schema documented for that status code
-    And the response time should be below the configured threshold
+    And the response body should match the contract documented for its status code
 
-  @positive @post
-  Scenario: Successfully create a booking (POST /booking)
+  @BOOKING-002 @positive @post
+  Scenario: BOOKING-002 POST /booking - valid request
     Given I am authenticated
-    When I send a POST request to "/booking" with the body:
-      | field | type | required | example |
-      | firstname | string | yes | Jim |
-      | lastname | string | yes | Brown |
-      | totalprice | integer | yes | 111 |
-      | depositpaid | boolean | yes | true |
-      | bookingdates | object | yes | {"checkin":"2018-01-01","checkout":"2019-01-01"} |
-      | additionalneeds | string | no | Breakfast |
+    When I send "POST /booking" with:
+      | body.firstname | Jim |
+      | body.lastname | Brown |
+      | body.totalprice | 111 |
+      | body.depositpaid | true |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
     Then the response status code should be 200
-    And the response body should match the schema documented for that status code
-    And the response time should be below the configured threshold
+    And the response body should match the contract documented for its status code
 
-  @negative @post
-  Scenario: Reject POST /booking without required field "firstname"
+  @BOOKING-003 @positive @get
+  Scenario: BOOKING-003 GET /booking/{id} - valid request
     Given I am authenticated
-    When I send a POST request to "/booking" with a valid body without the "firstname" field
-    Then the response status code should be one of 400/422
-
-  @negative @post
-  Scenario: Reject POST /booking without required field "lastname"
-    Given I am authenticated
-    When I send a POST request to "/booking" with a valid body without the "lastname" field
-    Then the response status code should be one of 400/422
-
-  @negative @post
-  Scenario: Reject POST /booking without required field "totalprice"
-    Given I am authenticated
-    When I send a POST request to "/booking" with a valid body without the "totalprice" field
-    Then the response status code should be one of 400/422
-
-  @negative @post
-  Scenario: Reject POST /booking without required field "depositpaid"
-    Given I am authenticated
-    When I send a POST request to "/booking" with a valid body without the "depositpaid" field
-    Then the response status code should be one of 400/422
-
-  @negative @post
-  Scenario: Reject POST /booking without required field "bookingdates"
-    Given I am authenticated
-    When I send a POST request to "/booking" with a valid body without the "bookingdates" field
-    Then the response status code should be one of 400/422
-
-  @negative @post
-  Scenario: Reject POST /booking when "firstname" is not a string
-    Given I am authenticated
-    When I send a POST request to "/booking" with a valid body where "firstname" has the wrong type
-    Then the response status code should be one of 400/422
-
-  @negative @post
-  Scenario: Reject POST /booking when "lastname" is not a string
-    Given I am authenticated
-    When I send a POST request to "/booking" with a valid body where "lastname" has the wrong type
-    Then the response status code should be one of 400/422
-
-  @negative @post
-  Scenario: Reject POST /booking when "totalprice" is not a integer
-    Given I am authenticated
-    When I send a POST request to "/booking" with a valid body where "totalprice" has the wrong type
-    Then the response status code should be one of 400/422
-
-  @negative @post
-  Scenario: Reject POST /booking when "depositpaid" is not a boolean
-    Given I am authenticated
-    When I send a POST request to "/booking" with a valid body where "depositpaid" has the wrong type
-    Then the response status code should be one of 400/422
-
-  @negative @post
-  Scenario: Reject POST /booking when "bookingdates" is not a object
-    Given I am authenticated
-    When I send a POST request to "/booking" with a valid body where "bookingdates" has the wrong type
-    Then the response status code should be one of 400/422
-
-  @negative @post
-  Scenario: Reject POST /booking when "additionalneeds" is not a string
-    Given I am authenticated
-    When I send a POST request to "/booking" with a valid body where "additionalneeds" has the wrong type
-    Then the response status code should be one of 400/422
-
-  @negative @post
-  Scenario: Reject POST /booking with a malformed JSON body
-    Given I am authenticated
-    When I send a POST request to "/booking" with a malformed JSON body
-    Then the response status code should be 400
-
-  @positive @get
-  Scenario: Successfully retrieve a booking (GET /booking/{id})
-    Given I am authenticated
-    And a "id" of a resource created by this test exists
-    When I send a GET request to "/booking/{id}"
+    When I send "GET /booking/{id}" with its default data
     Then the response status code should be 200
-    And the response body should match the schema documented for that status code
-    And the response time should be below the configured threshold
+    And the response body should match the contract documented for its status code
 
-  @negative @get
-  Scenario: Reject GET /booking/{id} for a non-existent "id"
+  @BOOKING-004 @negative @post
+  Scenario: BOOKING-004 POST /booking - missing required field "firstname"
     Given I am authenticated
-    Given "id" refers to a resource that does not exist
-    When I send a GET request to "/booking/{id}"
-    Then the response status code should be 404
+    When I send "POST /booking" with:
+      | body.firstname | <missing> |
+      | body.lastname | Brown |
+      | body.totalprice | 111 |
+      | body.depositpaid | true |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
+    Then the response status code should be one of 400/422
+    And the response body should match the contract documented for its status code
 
-  @positive @put
-  Scenario: Successfully update a booking (PUT /booking/{id})
+  @BOOKING-005 @negative @post
+  Scenario: BOOKING-005 POST /booking - missing required field "lastname"
     Given I am authenticated
-    And a "id" of a resource created by this test exists
-    When I send a PUT request to "/booking/{id}" with the body:
-      | field | type | required | example |
-      | firstname | string | yes | Jim |
-      | lastname | string | yes | Brown |
-      | totalprice | integer | yes | 111 |
-      | depositpaid | boolean | yes | true |
-      | bookingdates | object | yes | {"checkin":"2018-01-01","checkout":"2019-01-01"} |
-      | additionalneeds | string | no | Breakfast |
-    Then the response status code should be 200
-    And the response body should match the schema documented for that status code
-    And the response time should be below the configured threshold
+    When I send "POST /booking" with:
+      | body.firstname | Jim |
+      | body.lastname | <missing> |
+      | body.totalprice | 111 |
+      | body.depositpaid | true |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
+    Then the response status code should be one of 400/422
+    And the response body should match the contract documented for its status code
 
-  @negative @put
-  Scenario: Reject PUT /booking/{id} without required field "firstname"
+  @BOOKING-006 @negative @post
+  Scenario: BOOKING-006 POST /booking - missing required field "totalprice"
     Given I am authenticated
-    When I send a PUT request to "/booking/{id}" with a valid body without the "firstname" field
+    When I send "POST /booking" with:
+      | body.firstname | Jim |
+      | body.lastname | Brown |
+      | body.totalprice | <missing> |
+      | body.depositpaid | true |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
+    Then the response status code should be one of 400/422
+    And the response body should match the contract documented for its status code
+
+  @BOOKING-007 @negative @post
+  Scenario: BOOKING-007 POST /booking - missing required field "depositpaid"
+    Given I am authenticated
+    When I send "POST /booking" with:
+      | body.firstname | Jim |
+      | body.lastname | Brown |
+      | body.totalprice | 111 |
+      | body.depositpaid | <missing> |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
+    Then the response status code should be one of 400/422
+    And the response body should match the contract documented for its status code
+
+  @BOOKING-008 @negative @post
+  Scenario: BOOKING-008 POST /booking - missing required field "bookingdates"
+    Given I am authenticated
+    When I send "POST /booking" with:
+      | body.firstname | Jim |
+      | body.lastname | Brown |
+      | body.totalprice | 111 |
+      | body.depositpaid | true |
+      | body.bookingdates | <missing> |
+      | body.additionalneeds | Breakfast |
+    Then the response status code should be one of 400/422
+    And the response body should match the contract documented for its status code
+
+  @BOOKING-009 @negative @post
+  Scenario: BOOKING-009 POST /booking - "firstname" has the wrong type (string expected)
+    Given I am authenticated
+    When I send "POST /booking" with:
+      | body.firstname | <json:12345> |
+      | body.lastname | Brown |
+      | body.totalprice | 111 |
+      | body.depositpaid | true |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
+    Then the response status code should be one of 400/422
+    And the response body should match the contract documented for its status code
+
+  @BOOKING-010 @negative @post
+  Scenario: BOOKING-010 POST /booking - "lastname" has the wrong type (string expected)
+    Given I am authenticated
+    When I send "POST /booking" with:
+      | body.firstname | Jim |
+      | body.lastname | <json:12345> |
+      | body.totalprice | 111 |
+      | body.depositpaid | true |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
+    Then the response status code should be one of 400/422
+    And the response body should match the contract documented for its status code
+
+  @BOOKING-011 @negative @post
+  Scenario: BOOKING-011 POST /booking - "totalprice" has the wrong type (integer expected)
+    Given I am authenticated
+    When I send "POST /booking" with:
+      | body.firstname | Jim |
+      | body.lastname | Brown |
+      | body.totalprice | not_a_number |
+      | body.depositpaid | true |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
+    Then the response status code should be one of 400/422
+    And the response body should match the contract documented for its status code
+
+  @BOOKING-012 @negative @post
+  Scenario: BOOKING-012 POST /booking - "depositpaid" has the wrong type (boolean expected)
+    Given I am authenticated
+    When I send "POST /booking" with:
+      | body.firstname | Jim |
+      | body.lastname | Brown |
+      | body.totalprice | 111 |
+      | body.depositpaid | not_a_boolean |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
+    Then the response status code should be one of 400/422
+    And the response body should match the contract documented for its status code
+
+  @BOOKING-013 @negative @post
+  Scenario: BOOKING-013 POST /booking - "bookingdates" has the wrong type (object expected)
+    Given I am authenticated
+    When I send "POST /booking" with:
+      | body.firstname | Jim |
+      | body.lastname | Brown |
+      | body.totalprice | 111 |
+      | body.depositpaid | true |
+      | body.bookingdates | not_an_object |
+      | body.additionalneeds | Breakfast |
+    Then the response status code should be one of 400/422
+    And the response body should match the contract documented for its status code
+
+  @BOOKING-014 @negative @post
+  Scenario: BOOKING-014 POST /booking - "additionalneeds" has the wrong type (string expected)
+    Given I am authenticated
+    When I send "POST /booking" with:
+      | body.firstname | Jim |
+      | body.lastname | Brown |
+      | body.totalprice | 111 |
+      | body.depositpaid | true |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | <json:12345> |
+    Then the response status code should be one of 400/422
+    And the response body should match the contract documented for its status code
+
+  @BOOKING-015 @negative @post
+  Scenario: BOOKING-015 POST /booking - malformed JSON body
+    Given I am authenticated
+    When I send "POST /booking" with:
+      | body | <text:{ "malformed": > |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @put
-  Scenario: Reject PUT /booking/{id} without required field "lastname"
+  @BOOKING-016 @negative @put
+  Scenario: BOOKING-016 PUT /booking/{id} - missing required field "firstname"
     Given I am authenticated
-    When I send a PUT request to "/booking/{id}" with a valid body without the "lastname" field
+    When I send "PUT /booking/{id}" with:
+      | body.firstname | <missing> |
+      | body.lastname | Brown |
+      | body.totalprice | 111 |
+      | body.depositpaid | true |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @put
-  Scenario: Reject PUT /booking/{id} without required field "totalprice"
+  @BOOKING-017 @negative @put
+  Scenario: BOOKING-017 PUT /booking/{id} - missing required field "lastname"
     Given I am authenticated
-    When I send a PUT request to "/booking/{id}" with a valid body without the "totalprice" field
+    When I send "PUT /booking/{id}" with:
+      | body.firstname | James |
+      | body.lastname | <missing> |
+      | body.totalprice | 111 |
+      | body.depositpaid | true |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @put
-  Scenario: Reject PUT /booking/{id} without required field "depositpaid"
+  @BOOKING-018 @negative @put
+  Scenario: BOOKING-018 PUT /booking/{id} - missing required field "totalprice"
     Given I am authenticated
-    When I send a PUT request to "/booking/{id}" with a valid body without the "depositpaid" field
+    When I send "PUT /booking/{id}" with:
+      | body.firstname | James |
+      | body.lastname | Brown |
+      | body.totalprice | <missing> |
+      | body.depositpaid | true |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @put
-  Scenario: Reject PUT /booking/{id} without required field "bookingdates"
+  @BOOKING-019 @negative @put
+  Scenario: BOOKING-019 PUT /booking/{id} - missing required field "depositpaid"
     Given I am authenticated
-    When I send a PUT request to "/booking/{id}" with a valid body without the "bookingdates" field
+    When I send "PUT /booking/{id}" with:
+      | body.firstname | James |
+      | body.lastname | Brown |
+      | body.totalprice | 111 |
+      | body.depositpaid | <missing> |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @put
-  Scenario: Reject PUT /booking/{id} when "firstname" is not a string
+  @BOOKING-020 @negative @put
+  Scenario: BOOKING-020 PUT /booking/{id} - missing required field "bookingdates"
     Given I am authenticated
-    When I send a PUT request to "/booking/{id}" with a valid body where "firstname" has the wrong type
+    When I send "PUT /booking/{id}" with:
+      | body.firstname | James |
+      | body.lastname | Brown |
+      | body.totalprice | 111 |
+      | body.depositpaid | true |
+      | body.bookingdates | <missing> |
+      | body.additionalneeds | Breakfast |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @put
-  Scenario: Reject PUT /booking/{id} when "lastname" is not a string
+  @BOOKING-021 @negative @put
+  Scenario: BOOKING-021 PUT /booking/{id} - "firstname" has the wrong type (string expected)
     Given I am authenticated
-    When I send a PUT request to "/booking/{id}" with a valid body where "lastname" has the wrong type
+    When I send "PUT /booking/{id}" with:
+      | body.firstname | <json:12345> |
+      | body.lastname | Brown |
+      | body.totalprice | 111 |
+      | body.depositpaid | true |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @put
-  Scenario: Reject PUT /booking/{id} when "totalprice" is not a integer
+  @BOOKING-022 @negative @put
+  Scenario: BOOKING-022 PUT /booking/{id} - "lastname" has the wrong type (string expected)
     Given I am authenticated
-    When I send a PUT request to "/booking/{id}" with a valid body where "totalprice" has the wrong type
+    When I send "PUT /booking/{id}" with:
+      | body.firstname | James |
+      | body.lastname | <json:12345> |
+      | body.totalprice | 111 |
+      | body.depositpaid | true |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @put
-  Scenario: Reject PUT /booking/{id} when "depositpaid" is not a boolean
+  @BOOKING-023 @negative @put
+  Scenario: BOOKING-023 PUT /booking/{id} - "totalprice" has the wrong type (integer expected)
     Given I am authenticated
-    When I send a PUT request to "/booking/{id}" with a valid body where "depositpaid" has the wrong type
+    When I send "PUT /booking/{id}" with:
+      | body.firstname | James |
+      | body.lastname | Brown |
+      | body.totalprice | not_a_number |
+      | body.depositpaid | true |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @put
-  Scenario: Reject PUT /booking/{id} when "bookingdates" is not a object
+  @BOOKING-024 @negative @put
+  Scenario: BOOKING-024 PUT /booking/{id} - "depositpaid" has the wrong type (boolean expected)
     Given I am authenticated
-    When I send a PUT request to "/booking/{id}" with a valid body where "bookingdates" has the wrong type
+    When I send "PUT /booking/{id}" with:
+      | body.firstname | James |
+      | body.lastname | Brown |
+      | body.totalprice | 111 |
+      | body.depositpaid | not_a_boolean |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @put
-  Scenario: Reject PUT /booking/{id} when "additionalneeds" is not a string
+  @BOOKING-025 @negative @put
+  Scenario: BOOKING-025 PUT /booking/{id} - "bookingdates" has the wrong type (object expected)
     Given I am authenticated
-    When I send a PUT request to "/booking/{id}" with a valid body where "additionalneeds" has the wrong type
+    When I send "PUT /booking/{id}" with:
+      | body.firstname | James |
+      | body.lastname | Brown |
+      | body.totalprice | 111 |
+      | body.depositpaid | true |
+      | body.bookingdates | not_an_object |
+      | body.additionalneeds | Breakfast |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @put
-  Scenario: Reject PUT /booking/{id} with a malformed JSON body
+  @BOOKING-026 @negative @put
+  Scenario: BOOKING-026 PUT /booking/{id} - "additionalneeds" has the wrong type (string expected)
     Given I am authenticated
-    When I send a PUT request to "/booking/{id}" with a malformed JSON body
+    When I send "PUT /booking/{id}" with:
+      | body.firstname | James |
+      | body.lastname | Brown |
+      | body.totalprice | 111 |
+      | body.depositpaid | true |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | <json:12345> |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @put @spec-gap
-  Scenario: Reject PUT /booking/{id} for a non-existent "id"
+  @BOOKING-027 @negative @put
+  Scenario: BOOKING-027 PUT /booking/{id} - malformed JSON body
     Given I am authenticated
-    Given "id" refers to a resource that does not exist
-    When I send a PUT request to "/booking/{id}"
+    When I send "PUT /booking/{id}" with:
+      | body | <text:{ "malformed": > |
+    Then the response status code should be 400
+    And the response body should match the contract documented for its status code
+
+  @BOOKING-028 @negative @put
+  Scenario: BOOKING-028 PUT /booking/{id} - invalid "id" format (not-a-number)
+    Given I am authenticated
+    When I send "PUT /booking/{id}" with:
+      | path.id | not-a-number |
+    Then the response status code should be 400
+    And the response body should match the contract documented for its status code
+
+  @BOOKING-029 @negative @put
+  Scenario: BOOKING-029 PUT /booking/{id} - non-existent "id"
+    Given I am authenticated
+    When I send "PUT /booking/{id}" with:
+      | path.id | 2147483647 |
     Then the response status code should be one of 404/410
+    And the response body should match the contract documented for its status code
 
-  @negative @put
-  Scenario: Reject PUT /booking/{id} without credentials
-    Given I am not authenticated
-    When I send a PUT request to "/booking/{id}"
+  @BOOKING-030 @negative @put
+  Scenario: BOOKING-030 PUT /booking/{id} - no credentials
+    Given I send no credentials
+    When I send "PUT /booking/{id}" with its default data
     Then the response status code should be 403
+    And the response body should match the contract documented for its status code
 
-  @positive @patch
-  Scenario: Successfully update a booking (PATCH /booking/{id})
+  @BOOKING-031 @negative @patch
+  Scenario: BOOKING-031 PATCH /booking/{id} - "firstname" has the wrong type (string expected)
     Given I am authenticated
-    And a "id" of a resource created by this test exists
-    When I send a PATCH request to "/booking/{id}" with the body:
-      | field | type | required | example |
-      | firstname | string | no | James |
-      | lastname | string | no | Brown |
-      | totalprice | integer | no | 111 |
-      | depositpaid | boolean | no | true |
-      | bookingdates | object | no | {"checkin":"2018-01-01","checkout":"2019-01-01"} |
-      | additionalneeds | string | no | Breakfast |
-    Then the response status code should be 200
-    And the response body should match the schema documented for that status code
-    And the response time should be below the configured threshold
-
-  @negative @patch
-  Scenario: Reject PATCH /booking/{id} when "firstname" is not a string
-    Given I am authenticated
-    When I send a PATCH request to "/booking/{id}" with a valid body where "firstname" has the wrong type
+    When I send "PATCH /booking/{id}" with:
+      | body.firstname | <json:12345> |
+      | body.lastname | Brown |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @patch
-  Scenario: Reject PATCH /booking/{id} when "lastname" is not a string
+  @BOOKING-032 @negative @patch
+  Scenario: BOOKING-032 PATCH /booking/{id} - "lastname" has the wrong type (string expected)
     Given I am authenticated
-    When I send a PATCH request to "/booking/{id}" with a valid body where "lastname" has the wrong type
+    When I send "PATCH /booking/{id}" with:
+      | body.firstname | James |
+      | body.lastname | <json:12345> |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @patch
-  Scenario: Reject PATCH /booking/{id} when "totalprice" is not a integer
+  @BOOKING-033 @negative @patch
+  Scenario: BOOKING-033 PATCH /booking/{id} - "totalprice" has the wrong type (integer expected)
     Given I am authenticated
-    When I send a PATCH request to "/booking/{id}" with a valid body where "totalprice" has the wrong type
+    When I send "PATCH /booking/{id}" with:
+      | body.firstname | James |
+      | body.lastname | Brown |
+      | body.totalprice | not_a_number |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @patch
-  Scenario: Reject PATCH /booking/{id} when "depositpaid" is not a boolean
+  @BOOKING-034 @negative @patch
+  Scenario: BOOKING-034 PATCH /booking/{id} - "depositpaid" has the wrong type (boolean expected)
     Given I am authenticated
-    When I send a PATCH request to "/booking/{id}" with a valid body where "depositpaid" has the wrong type
+    When I send "PATCH /booking/{id}" with:
+      | body.firstname | James |
+      | body.lastname | Brown |
+      | body.depositpaid | not_a_boolean |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @patch
-  Scenario: Reject PATCH /booking/{id} when "bookingdates" is not a object
+  @BOOKING-035 @negative @patch
+  Scenario: BOOKING-035 PATCH /booking/{id} - "bookingdates" has the wrong type (object expected)
     Given I am authenticated
-    When I send a PATCH request to "/booking/{id}" with a valid body where "bookingdates" has the wrong type
+    When I send "PATCH /booking/{id}" with:
+      | body.firstname | James |
+      | body.lastname | Brown |
+      | body.bookingdates | not_an_object |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @patch
-  Scenario: Reject PATCH /booking/{id} when "additionalneeds" is not a string
+  @BOOKING-036 @negative @patch
+  Scenario: BOOKING-036 PATCH /booking/{id} - "additionalneeds" has the wrong type (string expected)
     Given I am authenticated
-    When I send a PATCH request to "/booking/{id}" with a valid body where "additionalneeds" has the wrong type
+    When I send "PATCH /booking/{id}" with:
+      | body.firstname | James |
+      | body.lastname | Brown |
+      | body.additionalneeds | <json:12345> |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @patch
-  Scenario: Reject PATCH /booking/{id} with a malformed JSON body
+  @BOOKING-037 @negative @patch
+  Scenario: BOOKING-037 PATCH /booking/{id} - malformed JSON body
     Given I am authenticated
-    When I send a PATCH request to "/booking/{id}" with a malformed JSON body
+    When I send "PATCH /booking/{id}" with:
+      | body | <text:{ "malformed": > |
     Then the response status code should be 400
+    And the response body should match the contract documented for its status code
 
-  @negative @patch @spec-gap
-  Scenario: Reject PATCH /booking/{id} for a non-existent "id"
+  @BOOKING-038 @negative @patch
+  Scenario: BOOKING-038 PATCH /booking/{id} - invalid "id" format (not-a-number)
     Given I am authenticated
-    Given "id" refers to a resource that does not exist
-    When I send a PATCH request to "/booking/{id}"
+    When I send "PATCH /booking/{id}" with:
+      | path.id | not-a-number |
+    Then the response status code should be 400
+    And the response body should match the contract documented for its status code
+
+  @BOOKING-039 @negative @patch
+  Scenario: BOOKING-039 PATCH /booking/{id} - non-existent "id"
+    Given I am authenticated
+    When I send "PATCH /booking/{id}" with:
+      | path.id | 2147483647 |
     Then the response status code should be one of 404/410
+    And the response body should match the contract documented for its status code
 
-  @negative @patch
-  Scenario: Reject PATCH /booking/{id} without credentials
-    Given I am not authenticated
-    When I send a PATCH request to "/booking/{id}"
+  @BOOKING-040 @negative @patch
+  Scenario: BOOKING-040 PATCH /booking/{id} - no credentials
+    Given I send no credentials
+    When I send "PATCH /booking/{id}" with its default data
     Then the response status code should be 403
+    And the response body should match the contract documented for its status code
 
-  @positive @delete
-  Scenario: Successfully delete a booking (DELETE /booking/{id})
+  @BOOKING-041 @negative @delete
+  Scenario: BOOKING-041 DELETE /booking/{id} - invalid "id" format (not-a-number)
     Given I am authenticated
-    And a "id" of a resource created by this test exists
-    When I send a DELETE request to "/booking/{id}"
-    Then the response status code should be 201
-    And the response time should be below the configured threshold
-
-  @negative @delete
-  Scenario: Reject DELETE /booking/{id} for a non-existent "id"
-    Given I am authenticated
-    Given "id" refers to a resource that does not exist
-    When I send a DELETE request to "/booking/{id}"
+    When I send "DELETE /booking/{id}" with:
+      | path.id | not-a-number |
     Then the response status code should be 404
+    And the response body should match the contract documented for its status code
 
-  @negative @delete
-  Scenario: Reject DELETE /booking/{id} without credentials
-    Given I am not authenticated
-    When I send a DELETE request to "/booking/{id}"
-    Then the response status code should be 403
-
-
-Feature: Ping
-  As an API consumer
-  I want to interact with the Ping endpoints
-  So that I can manage ping resources
-
-  Background:
-    Given the API base URL is configured
-
-  @positive @get
-  Scenario: Successfully list ping (GET /ping)
+  @BOOKING-042 @negative @delete
+  Scenario: BOOKING-042 DELETE /booking/{id} - non-existent "id"
     Given I am authenticated
-    When I send a GET request to "/ping"
-    Then the response status code should be 201
-    And the response time should be below the configured threshold
+    When I send "DELETE /booking/{id}" with:
+      | path.id | 2147483647 |
+    Then the response status code should be 404
+    And the response body should match the contract documented for its status code
 
+  @BOOKING-043 @negative @delete
+  Scenario: BOOKING-043 DELETE /booking/{id} - no credentials
+    Given I send no credentials
+    When I send "DELETE /booking/{id}" with its default data
+    Then the response status code should be 403
+    And the response body should match the contract documented for its status code
+
+  @BOOKING-044 @negative @get
+  Scenario: BOOKING-044 GET /booking/{id} - invalid "id" format (not-a-number)
+    Given I am authenticated
+    When I send "GET /booking/{id}" with:
+      | path.id | not-a-number |
+    Then the response status code should be 404
+    And the response body should match the contract documented for its status code
+
+  @BOOKING-045 @negative @get
+  Scenario: BOOKING-045 GET /booking/{id} - non-existent "id"
+    Given I am authenticated
+    When I send "GET /booking/{id}" with:
+      | path.id | 2147483647 |
+    Then the response status code should be 404
+    And the response body should match the contract documented for its status code
+
+  @BOOKING-046 @positive @put
+  Scenario: BOOKING-046 PUT /booking/{id} - valid request
+    Given I am authenticated
+    When I send "PUT /booking/{id}" with:
+      | body.firstname | James |
+      | body.lastname | Brown |
+      | body.totalprice | 111 |
+      | body.depositpaid | true |
+      | body.bookingdates.checkin | 2018-01-01 |
+      | body.bookingdates.checkout | 2019-01-01 |
+      | body.additionalneeds | Breakfast |
+    Then the response status code should be 200
+    And the response body should match the contract documented for its status code
+
+  @BOOKING-047 @positive @patch
+  Scenario: BOOKING-047 PATCH /booking/{id} - valid request
+    Given I am authenticated
+    When I send "PATCH /booking/{id}" with:
+      | body.firstname | James |
+      | body.lastname | Brown |
+    Then the response status code should be 200
+    And the response body should match the contract documented for its status code
+
+  @BOOKING-048 @positive @delete
+  Scenario: BOOKING-048 DELETE /booking/{id} - valid request
+    Given I am authenticated
+    When I send "DELETE /booking/{id}" with its default data
+    Then the response status code should be 201
+    And the response body should match the contract documented for its status code
+
+  # Ping
+
+  @PING-001 @positive @get
+  Scenario: PING-001 GET /ping - valid request
+    Given I am authenticated
+    When I send "GET /ping" with its default data
+    Then the response status code should be 201
+    And the response body should match the contract documented for its status code
