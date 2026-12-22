@@ -44,7 +44,7 @@ The results on the Playwright, WebdriverIO and Swagger to Postman pages are writ
 2. CI publishes the results to a branch of that repo.
 3. Every hour, this repo's workflow checks for new results or a changed CI status, and rebuilds the site if there are any.
 
-The CI balloon beside each title shows the last finished run on the project's default branch. A project without CI has no balloon. To update the site at once, run **Build, test and deploy** from the Actions tab.
+The CI balloon beside each title shows the last finished run on the project's default branch. Runs that GitHub cancelled for lack of a machine are skipped, because no test failed in them. A project without CI has no balloon. To update the site at once, run **Build, test and deploy** from the Actions tab.
 
 GitHub pauses scheduled workflows after 60 days without activity in a repo. If that happens, turn it back on in the Actions tab.
 

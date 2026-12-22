@@ -9,8 +9,8 @@
   "ios": {
     "passed": 12,
     "total": 12,
-    "date": "2026-11-26",
+    "date": "2026-12-22",
     "device": "iPhone 16e, iOS 18.5",
-    "url": "https://github.com/taona89/wdio-mobile-api-demo/actions/runs/45790925344"
+    "url": "https://github.com/taona89/wdio-mobile-api-demo/actions/runs/51061665072"
   }
 }

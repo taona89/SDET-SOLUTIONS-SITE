@@ -13,15 +13,22 @@ export const projects = {
   playwright: { repo: 'playwright_boilerplate', branch: 'master', workflows: ['playwright.yml'], results: ['ci-results'] },
 };
 
-/** Latest finished run of a workflow on the default branch, or null. */
+const api = (route) =>
+  JSON.parse(execFileSync('gh', ['api', `repos/taona89/${route}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64e6 }));
+
+/**
+ * Did the run reach a verdict? GitHub also marks a run as failed when it had no machine for
+ * one of the jobs and cancelled it. No test failed then, so that run says nothing.
+ */
+const decided = (repo, run) =>
+  run.conclusion === 'success' ||
+  api(`${repo}/actions/runs/${run.id}/jobs?per_page=100`).jobs.some((j) => ['failure', 'timed_out'].includes(j.conclusion));
+
+/** Latest run of a workflow on the default branch that reached a verdict, or null. */
 function latestRun({ repo, branch }, workflow) {
   try {
-    const out = execFileSync(
-      'gh',
-      ['api', `repos/taona89/${repo}/actions/workflows/${workflow}/runs?per_page=1&status=completed&branch=${branch}`],
-      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
-    );
-    const run = JSON.parse(out).workflow_runs[0];
+    const { workflow_runs } = api(`${repo}/actions/workflows/${workflow}/runs?per_page=5&status=completed&branch=${branch}`);
+    const run = workflow_runs.find((r) => decided(repo, r));
     return run ? { passed: run.conclusion === 'success', url: run.html_url, date: run.run_started_at.slice(0, 10) } : null;
   } catch (e) {
     if (/HTTP 404/.test(e.stderr)) return null; // the repo has no such workflow

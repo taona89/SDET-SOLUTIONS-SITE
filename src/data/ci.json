@@ -5,9 +5,9 @@
     "date": "2026-12-22"
   },
   "swagger-to-postman": {
-    "passed": false,
-    "url": "https://github.com/taona89/swagger-to-postman-mcp/actions/runs/51061673642",
-    "date": "2026-12-22"
+    "passed": true,
+    "url": "https://github.com/taona89/swagger-to-postman-mcp/actions/runs/44066640550",
+    "date": "2026-11-17"
   },
   "webdriverio": {
     "passed": true,
