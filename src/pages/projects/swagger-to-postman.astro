@@ -18,7 +18,7 @@ const latest = report('swagger-to-postman');
         <tr><td>BOOKING-011</td><td>POST /booking</td><td>Price is text</td><td><code>not_a_number</code></td><td>400 or 422</td><td><strong>200, bad data accepted</strong></td></tr>
       </tbody>
     </table></div>
-    <p class="after">Three of the 49 cases it wrote for this API, run on 22 December 2026 against Restful Booker’s own server code. Download <a href={url('samples/Restful_Booker_test_data.xlsx')} download>the Excel test data</a>, <a href={url('samples/Restful_Booker.postman_collection.json')} download>the collection</a>, <a href={url('samples/Restful_Booker_test_data.json')} download>the data file for the runner</a>, <a href={url('samples/Restful_Booker_environment.json')} download>the environment</a> and <a href={url('samples/Restful_Booker_BDD.feature')} download>BDD scenarios</a>.</p>
+    <p class="after">Three of the 49 cases it wrote for this API, run on 22 December 2026 against Restful Booker’s own server code. Download <a href={url('samples/Restful_Booker_test_data.xlsx')} download>the Excel test data</a>, <a href={url('samples/Restful_Booker.postman_collection.json')} download>the collection</a>, <a href={url('samples/Restful_Booker_test_data.json')} download>the data file for the runner</a>, <a href={url('samples/Restful_Booker_environment.json')} download>the environment</a>, <a href={url('samples/Restful_Booker_TechSpec.md')} download>the tech spec</a> and <a href={url('samples/Restful_Booker_BDD.feature')} download>BDD scenarios</a>.</p>
   </div>
 
   <section><h2>The problem</h2><div>
@@ -34,6 +34,18 @@ const latest = report('swagger-to-postman');
       <li>Database details in a response fail the case as a security fault</li>
       <li>The report compares every response with the spec, field by field</li>
     </ul>
+  </div></section>
+  <section><h2>One source for every document</h2><div>
+    <p>The first cases come from the API spec. After that, the Excel file decides. The runner’s data file, the test plan, the test cases in the tech spec and the BDD scenarios are all written from its rows.</p>
+    <div class="cases plain" tabindex="0" role="region" aria-label="One test case in each document"><table>
+      <thead><tr><th>Where</th><th>What case BOOKING-006 looks like</th></tr></thead>
+      <tbody>
+        <tr><td>Excel row</td><td>totalprice is <code>&lt;missing&gt;</code>, expected status 400/422</td></tr>
+        <tr><td>Tech spec</td><td>BOOKING-006, missing required field "totalprice", 400/422</td></tr>
+        <tr><td>BDD scenario</td><td>BOOKING-006, "Then the response status code should be one of 400/422"</td></tr>
+      </tbody>
+    </table></div>
+    <p>Change a row, run one command, and every document follows. A test compares them case by case, so they cannot drift apart unnoticed.</p>
   </div></section>
   <section><h2>The evidence</h2><div>
     <p>I ran it against the real server software of four open-source APIs, installed locally rather than on a live service.</p>
