@@ -5,7 +5,7 @@ const repo = 'https://github.com/taona89/wdio_boilerplate';
 const run = 'https://github.com/taona89/wdio_boilerplate/actions/runs/51033419562';
 const latest = report('webdriverio');
 ---
-<Project title="WebdriverIO boilerplate" repo={repo}
+<Project id="webdriverio" title="WebdriverIO boilerplate" repo={repo}
   description="A web test framework with self-healing locators, screenshot checks and a selector recorder."
   lead="A web test framework that keeps running when a selector breaks, and tells you which one to fix."
   action={latest ? 'Open the Allure report' : 'View the test run'} actionUrl={latest ? latest.url : run}>

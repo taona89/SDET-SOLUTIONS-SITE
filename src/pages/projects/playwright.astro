@@ -6,7 +6,7 @@ const repo = 'https://github.com/taona89/playwright_boilerplate';
 const run = 'https://github.com/taona89/playwright_boilerplate/actions/runs/51034316895';
 const latest = report('playwright');
 ---
-<Project title="Playwright boilerplate" repo={repo}
+<Project id="playwright" title="Playwright boilerplate" repo={repo}
   description="A Playwright starting point that already covers UI, API, accessibility, visual and BDD tests."
   lead="A starting point that already covers UI, API, accessibility, visual and BDD tests."
   action={latest ? 'Open the Allure report' : 'View the test run'} actionUrl={latest ? latest.url : run}>

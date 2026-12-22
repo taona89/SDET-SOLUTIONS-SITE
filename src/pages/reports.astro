@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import CiTag from '../components/CiTag.astro';
 import { me, day, report } from '../data/site.js';
 
 const projects = [
@@ -20,7 +21,7 @@ const projects = [
     {projects.map((p) => (
       <section>
         <div>
-          <h2>{p.name}</h2>
+          <h2>{p.name}<CiTag id={p.id} name={p.name} /></h2>
           <p>{p.shows}</p>
         </div>
         {p.latest ? (

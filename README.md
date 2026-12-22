@@ -16,7 +16,7 @@ You need Node.js 22. Java is needed only for `npm run results`.
 ```bash
 npm install
 npm run dev       # http://localhost:4321/SDET-SOLUTIONS-SITE
-npm run results   # optional: fetch the latest results and build the Allure reports
+npm run results   # optional: fetch the latest results and build the Allure reports (needs the gh CLI, signed in)
 npm run build
 npx playwright install chromium
 npm test          # accessibility, links, small-screen layout, the scenario viewer
@@ -38,8 +38,18 @@ The results on the Playwright, WebdriverIO and Swagger to Postman pages are writ
 
 `npm run results` builds an Allure report per project from the results its CI publishes: the `ci-android-results` and `ci-ios-results` branches of the mobile repo, and the `ci-results` branch of the others. The Reports page lists each one with its pass count and date. A project with no published results links to its CI runs instead.
 
+## How results get here
+
+1. A change to the test code in a project repo starts its CI.
+2. CI publishes the results to a branch of that repo.
+3. Every hour, this repo's workflow checks for new results or a changed CI status, and rebuilds the site if there are any.
+
+The CI balloon beside each title shows the last finished run on the project's default branch. A project without CI has no balloon. To update the site at once, run **Build, test and deploy** from the Actions tab.
+
+GitHub pauses scheduled workflows after 60 days without activity in a repo. If that happens, turn it back on in the Actions tab.
+
 ## Hosting
 
-`.github/workflows/deploy.yml` builds and tests the site on every push and once a day, then deploys `main` to GitHub Pages. It deploys only once Pages is on: **Settings, Pages, Source: GitHub Actions**.
+`.github/workflows/deploy.yml` builds and tests the site on every push, then deploys `main` to GitHub Pages. It deploys only once Pages is on: **Settings, Pages, Source: GitHub Actions**.
 
 For a custom domain, set `SITE_BASE=/` and `SITE_URL=https://your-domain` for the build step.

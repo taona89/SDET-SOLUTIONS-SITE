@@ -1,0 +1,18 @@
+{
+  "mobile": {
+    "passed": true,
+    "url": "https://github.com/taona89/wdio-mobile-api-demo/actions/runs/45790925481",
+    "date": "2026-11-26"
+  },
+  "swagger-to-postman": {
+    "passed": true,
+    "url": "https://github.com/taona89/swagger-to-postman-mcp/actions/runs/44066640550",
+    "date": "2026-11-17"
+  },
+  "webdriverio": null,
+  "playwright": {
+    "passed": false,
+    "url": "https://github.com/taona89/playwright_boilerplate/actions/runs/27738422162",
+    "date": "2026-06-18"
+  }
+}

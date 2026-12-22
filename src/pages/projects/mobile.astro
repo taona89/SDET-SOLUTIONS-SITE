@@ -6,7 +6,7 @@ import { day, report } from '../../data/site.js';
 const repo = 'https://github.com/taona89/wdio-mobile-api-demo';
 const latest = report('mobile');
 ---
-<Project title="Mobile and API suite" repo={repo}
+<Project id="mobile" title="Mobile and API suite" repo={repo}
   description="One set of BDD scenarios that passes on Android and iOS, and an API suite that found eight payloads that crash the server."
   lead="One set of BDD scenarios that passes on Android and iOS, and an API suite that finds real defects."
   action={latest ? 'Open the Allure report' : 'View the latest iOS run'} actionUrl={latest ? latest.url : mobile.ios.url}>

@@ -1,28 +1,40 @@
 // Collects the latest published CI results from the project repos:
+//   src/data/ci.json       whether each project's CI passes
 //   src/data/mobile.json   pass counts and run links shown on the site
 //   public/shots/          the scenario screenshots
+//   public/sources.txt     id of what was collected; the deploy workflow compares it
 //   public/reports/        full Allure reports (built here, not committed; needs Java)
-// The first two are committed, so the site also builds without running this.
+// The JSON and screenshots are committed, so the site also builds without running this.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
+import { OWNER, ciStatus, publishedBranch, sourcesId } from './sources.mjs';
 
-const OWNER = 'https://github.com/taona89';
 const TMP = path.resolve('.results');
 fs.rmSync(TMP, { recursive: true, force: true });
 
 const clone = (repo, branch, dir) =>
   execFileSync('git', ['clone', '-q', '--depth', '1', '--branch', branch, `${OWNER}/${repo}`, dir], { stdio: 'inherit' });
 
-// ALLURE_NO_ANALYTICS keeps Allure's own Google Analytics tag out of the reports.
-const report = (inputs, name) =>
-  execFileSync('npx', ['allure', 'generate', ...inputs, '--clean', '-o', `public/reports/${name}`], {
-    stdio: 'inherit',
-    env: { ...process.env, ALLURE_NO_ANALYTICS: '1' },
-  });
+function report(inputs, name) {
+  const out = `public/reports/${name}`;
+  execFileSync('npx', ['allure', 'generate', ...inputs, '--clean', '-o', out], { stdio: 'inherit' });
+  // Allure adds its own Google Analytics to every report. Visitors here did not ask for that.
+  const page = path.join(out, 'index.html');
+  const html = fs
+    .readFileSync(page, 'utf8')
+    .replace(/<script\b[^>]*googletagmanager[^>]*><\/script>/g, '')
+    .replace(/<script>(?:(?!<\/script>)[\s\S])*?gtag\((?:(?!<\/script>)[\s\S])*<\/script>/g, '');
+  if (/googletagmanager|gtag\(/.test(html)) throw new Error(`Analytics left in ${page}`);
+  fs.writeFileSync(page, html);
+}
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+const ci = ciStatus();
+fs.writeFileSync('src/data/ci.json', JSON.stringify(ci, null, 2) + '\n');
+fs.writeFileSync('public/sources.txt', sourcesId(ci) + '\n');
 
 const mobile = {};
 const inputs = [];
@@ -66,8 +78,7 @@ for (const [repo, name] of [
   ['swagger-to-postman-mcp', 'swagger-to-postman'],
 ]) {
   const dir = path.join(TMP, name);
-  const branch = execFileSync('git', ['ls-remote', '--heads', `${OWNER}/${repo}`, 'ci-results'], { encoding: 'utf8' });
-  if (!branch) {
+  if (!publishedBranch(repo, 'ci-results')) {
     console.warn(`${repo} has published no results yet: its report is left out`);
     continue;
   }

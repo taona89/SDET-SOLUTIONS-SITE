@@ -1,12 +1,13 @@
 ---
 import Base from './Base.astro';
+import CiTag from '../components/CiTag.astro';
 import { url } from '../data/site.js';
-const { title, lead, description, repo, action, actionUrl } = Astro.props;
+const { id, title, lead, description, repo, action, actionUrl } = Astro.props;
 ---
 <Base title={`${title}, by Taona Gahadzikwa`} description={description}>
   <div class="head">
     <div class="wrap">
-      <h1>{title}</h1>
+      <h1>{title}<CiTag id={id} name={title} /></h1>
       <p class="lead">{lead}</p>
       <p class="links">
         <a class="button" href={actionUrl} download={actionUrl.endsWith('.json')}>{action}</a>

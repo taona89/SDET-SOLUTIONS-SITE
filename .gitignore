@@ -5,3 +5,4 @@ dist/
 public/reports/
 test-results/
 playwright-report/
+public/sources.txt

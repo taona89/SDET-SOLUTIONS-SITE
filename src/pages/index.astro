@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Phones from '../components/Phones.astro';
+import CiTag from '../components/CiTag.astro';
 import Types from '../components/Types.astro';
 import { me, url } from '../data/site.js';
 import mobile from '../data/mobile.json';
@@ -16,12 +17,28 @@ import mobile from '../data/mobile.json';
     </div>
   </div>
 
+  <section id="pipeline">
+    <div class="wrap">
+      <div>
+        <h2>Change a test, and the proof updates itself</h2>
+        <p>Every project here runs in CI. A change to the test code starts the run, and the result ends up on this site, pass or fail.</p>
+        <p class="links"><a class="button" href={url('reports')}>See the latest reports</a> <a href={`${me.github}/SDET-SOLUTIONS-SITE`}>How it’s built</a></p>
+      </div>
+      <ol>
+        <li><strong>Test code changes</strong>A push or pull request to the project’s repo.</li>
+        <li><strong>CI runs the suite</strong>GitHub Actions, on fresh Linux, macOS or Windows machines.</li>
+        <li><strong>Results are published</strong>Allure results, with steps and any screenshots.</li>
+        <li><strong>This site rebuilds</strong>Checked every hour: new reports, dates and CI status.</li>
+      </ol>
+    </div>
+  </section>
+
   <section id="projects">
     <div class="wrap">
       <h2>Projects</h2>
       <article>
         <div>
-          <h3><a href={url('projects/mobile')}>Mobile and API suite</a></h3>
+          <h3><a href={url('projects/mobile')}>Mobile and API suite</a><CiTag id="mobile" name="Mobile and API suite" /></h3>
           <p>One set of plain-language scenarios drives both phone platforms. A second suite tests a booking API and exposes payloads that crash it.</p>
           <p class="stack">WebdriverIO, Appium, Cucumber, Playwright, TypeScript</p>
         </div>
@@ -33,7 +50,7 @@ import mobile from '../data/mobile.json';
       </article>
       <article>
         <div>
-          <h3><a href={url('projects/swagger-to-postman')}>Swagger to Postman</a></h3>
+          <h3><a href={url('projects/swagger-to-postman')}>Swagger to Postman</a><CiTag id="swagger-to-postman" name="Swagger to Postman" /></h3>
           <p>Give an AI assistant an API spec and get a runnable Postman suite back: happy paths, one-fault-at-a-time negative tests and contract checks.</p>
           <p class="stack">Model Context Protocol, Node.js, OpenAPI, Newman</p>
         </div>
@@ -44,7 +61,7 @@ Scripts: 82/82 compile</code></pre>
       </article>
       <article>
         <div>
-          <h3><a href={url('projects/webdriverio')}>WebdriverIO boilerplate</a></h3>
+          <h3><a href={url('projects/webdriverio')}>WebdriverIO boilerplate</a><CiTag id="webdriverio" name="WebdriverIO boilerplate" /></h3>
           <p>A web framework that keeps running when a selector breaks, and tells you which one to fix.</p>
           <p class="stack">WebdriverIO, Cucumber, Allure, TypeScript</p>
         </div>
@@ -54,7 +71,7 @@ used    #login-button</code></pre>
       </article>
       <article>
         <div>
-          <h3><a href={url('projects/playwright')}>Playwright boilerplate</a></h3>
+          <h3><a href={url('projects/playwright')}>Playwright boilerplate</a><CiTag id="playwright" name="Playwright boilerplate" /></h3>
           <p>A starting point that already covers UI, API, accessibility, visual and BDD tests, so a new project doesn’t begin from an empty folder.</p>
           <p class="stack">Playwright, axe-core, JavaScript</p>
         </div>
@@ -78,6 +95,16 @@ used    #login-button</code></pre>
   .hero { background: var(--cobalt); color: #fff; padding-block: clamp(24px, 4vw, 48px) clamp(40px, 6vw, 72px); }
   .intro { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 2fr); gap: 16px 32px; align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
   .intro p { font-size: 1.1rem; }
+  #pipeline { background: var(--peach); padding-block: clamp(44px, 6vw, 72px); }
+  #pipeline .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; align-items: center; }
+  #pipeline p { margin-top: 16px; }
+  #pipeline .links { margin-top: 24px; }
+  ol { list-style: none; padding: 0; counter-reset: step; }
+  li { counter-increment: step; position: relative; padding: 0 0 24px 56px; line-height: 1.45; }
+  li:last-child { padding-bottom: 0; }
+  li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--cobalt); color: #fff; font-weight: 700; z-index: 1; }
+  li:not(:last-child)::after { content: ''; position: absolute; left: 17px; top: 36px; bottom: 0; width: 2px; background: var(--cobalt); }
+  li strong { display: block; font-size: 1.15rem; }
   #projects { padding-block: clamp(48px, 7vw, 88px); }
   article { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 56px; align-items: center; padding-block: 36px; border-bottom: 1px solid var(--line); }
   article:last-child { border: 0; padding-bottom: 0; }
@@ -94,5 +121,5 @@ used    #login-button</code></pre>
   #about .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); gap: 16px 40px; }
   #about p + p { margin-top: 16px; }
   #about .links { margin-top: 26px; }
-  @media (max-width: 820px) { .intro, article, #about .wrap { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 820px) { .intro, article, #about .wrap, #pipeline .wrap { grid-template-columns: minmax(0, 1fr); } }
 </style>

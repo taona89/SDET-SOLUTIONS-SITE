@@ -5,7 +5,7 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    - cron: '20 4 * * *' # daily, to pick up new test results from the project repos
+    - cron: '20 * * * *' # hourly: rebuilds only when a project has new CI results
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # A scheduled run stops here unless a project's CI status or published results changed
+  # since the live site was built.
+  check:
+    runs-on: ubuntu-24.04
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          changed=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            now=$(node scripts/sources.mjs)
+            live=$(curl -fsS "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/sources.txt" || true)
+            if [ "$now" = "$live" ]; then changed=false; fi
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: check
+    if: needs.check.outputs.changed == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -36,6 +58,8 @@ jobs:
           java-version: 17
       - run: npm ci
       - name: Collect the latest test results
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: npm run results
       - run: npm run build
       - run: npx playwright install --with-deps chromium
@@ -57,7 +81,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main' && needs.build.outputs.hosted == 'true'
+    if: github.ref == 'refs/heads/main' && needs.build.result == 'success' && needs.build.outputs.hosted == 'true'
     runs-on: ubuntu-24.04
     permissions:
       pages: write
