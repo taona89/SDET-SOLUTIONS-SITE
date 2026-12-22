@@ -13,13 +13,12 @@ export const projects = {
   playwright: { repo: 'playwright_boilerplate', branch: 'master', workflows: ['playwright.yml'], results: ['ci-results'] },
 };
 
-/** Latest finished run of a workflow on the default branch, or null. CI_ANY_BRANCH=1 also counts pull requests. */
+/** Latest finished run of a workflow on the default branch, or null. */
 function latestRun({ repo, branch }, workflow) {
-  const query = process.env.CI_ANY_BRANCH ? '' : `&branch=${branch}`;
   try {
     const out = execFileSync(
       'gh',
-      ['api', `repos/taona89/${repo}/actions/workflows/${workflow}/runs?per_page=1&status=completed${query}`],
+      ['api', `repos/taona89/${repo}/actions/workflows/${workflow}/runs?per_page=1&status=completed&branch=${branch}`],
       { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
     );
     const run = JSON.parse(out).workflow_runs[0];
