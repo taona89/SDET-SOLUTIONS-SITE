@@ -1,0 +1,38 @@
+---
+import Project from '../../layouts/Project.astro';
+import Types from '../../components/Types.astro';
+const repo = 'https://github.com/taona89/playwright_boilerplate';
+const run = 'https://github.com/taona89/playwright_boilerplate/actions/runs/51034316895';
+---
+<Project title="Playwright boilerplate" repo={repo}
+  description="A Playwright starting point that already covers UI, API, accessibility, visual and BDD tests."
+  lead="A starting point that already covers UI, API, accessibility, visual and BDD tests."
+  action="View the test run" actionUrl={run}>
+  <div slot="feature"><h2>What the 112 tests cover</h2><Types /></div>
+
+  <section><h2>The problem</h2><div>
+    <p>New projects start with a login test and good intentions. Accessibility, visual and API checks are planned for later, and later rarely comes.</p>
+  </div></section>
+  <section><h2>What I built</h2><div>
+    <p>One framework with a worked example of each test type. Page objects are shared, so a BDD step and a plain test use the same code.</p>
+    <pre tabindex="0"><code>{`npm run test:smoke     # quick check, Chromium
+npm run test:a11y      # accessibility, axe-core
+npm run test:visual    # screenshot comparison
+npm run test:api       # no browser needed
+npm run test:bdd       # Gherkin scenarios`}</code></pre>
+  </div></section>
+  <section><h2>The evidence</h2><div>
+    <p>All 100 tests and 12 BDD scenarios pass on Linux, <a href={run}>run on 22 December 2026</a>. The UI tests cover Chromium, Firefox, WebKit and a mobile Chrome profile.</p>
+  </div></section>
+  <section><h2>A hard lesson</h2><div>
+    <p>The first CI runs failed because the pipeline installed one browser and the suite needed three. Fixing that uncovered a second fault behind it: the BDD command never loaded its own config. A step that never runs can’t warn you that it’s broken.</p>
+  </div></section>
+  <section><h2>Run it</h2><div>
+    <p>You need Node.js 18 or newer.</p>
+    <pre tabindex="0"><code>{`git clone ${repo}.git
+cd playwright_boilerplate
+npm install
+npx playwright install --with-deps
+npm test`}</code></pre>
+  </div></section>
+</Project>

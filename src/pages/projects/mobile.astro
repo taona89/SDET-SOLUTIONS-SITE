@@ -1,0 +1,58 @@
+---
+import Project from '../../layouts/Project.astro';
+import Phones from '../../components/Phones.astro';
+import mobile from '../../data/mobile.json';
+import { url, day, hasReport } from '../../data/site.js';
+const repo = 'https://github.com/taona89/wdio-mobile-api-demo';
+const report = hasReport('mobile');
+---
+<Project title="Mobile and API suite" repo={repo}
+  description="One set of BDD scenarios that passes on Android and iOS, and an API suite that found eight payloads that crash the server."
+  lead="One set of BDD scenarios that passes on Android and iOS, and an API suite that finds real defects."
+  action={report ? 'Open the full test report' : 'View the latest iOS run'} actionUrl={report ? url('reports/mobile/index.html') : mobile.ios.url}>
+  <div slot="feature" class="panel"><h2>The same scenario on both platforms</h2><Phones /></div>
+
+  <section><h2>The problem</h2><div>
+    <p>Teams often write one suite for Android and another for iOS, then maintain both. The scenarios say the same thing twice and drift apart.</p>
+  </div></section>
+  <section><h2>What I built</h2><div>
+    <p>Twelve Cucumber scenarios with no mention of a platform. Page objects find elements by accessibility id, which Appium resolves on both systems. Four places can’t work that way, and each is isolated and documented.</p>
+    <pre tabindex="0"><code>{`@smoke
+Scenario: Logging in with valid credentials
+  When I log in with valid credentials
+  Then the "login success" alert is shown`}</code></pre>
+  </div></section>
+  <section><h2>The evidence</h2><div>
+    <ul>
+      <li><a href={mobile.android.url}>Android</a>: {mobile.android.passed} of {mobile.android.total} scenarios pass on {mobile.android.device}, {day(mobile.android.date)}</li>
+      <li><a href={mobile.ios.url}>iOS</a>: {mobile.ios.passed} of {mobile.ios.total} scenarios pass on {mobile.ios.device}, {day(mobile.ios.date)}</li>
+      <li><a href={`${repo}/tree/main/docs/evidence/android`}>A physical Samsung phone</a>: 12 of 12 scenarios pass, 13 October 2026</li>
+    </ul>
+    <p>It hasn’t been run on a physical iPhone. The iOS results come from a simulator.</p>
+  </div></section>
+  <section id="defects"><h2>Defects the API suite found</h2><div>
+    <p>The API suite tests Restful Booker, a public practice API. Of its 38 tests, 16 fail, and they should: the server answers <code>500</code> to eight invalid payloads, and a crash is never an acceptable result. They will pass when the API refuses those payloads properly.</p>
+    <ul>
+      <li>A booking with a missing required field crashes the server</li>
+      <li>Wrong login details return <code>200</code> instead of <code>401</code></li>
+      <li>A request refused with <code>418</code> still stores the booking, so a retry creates a duplicate</li>
+      <li>A negative price and a checkout before the check-in are both accepted</li>
+    </ul>
+    <p><a href={`${repo}#api-observations`}>Read all the API findings</a></p>
+  </div></section>
+  <section><h2>A hard lesson</h2><div>
+    <p>The carousel test failed on two of the first five emulator runs. The device log showed the emulator still drawing the screen when the swipe arrived, so the swipe was dropped. The test now checks that the card moved, and swipes again only if it hasn’t.</p>
+    <p><a href={`${repo}/blob/main/docs/LESSONS.md`}>Read the other lessons</a></p>
+  </div></section>
+  <section><h2>Run it</h2><div>
+    <p>The API suite needs only Node.js 22.19 or newer.</p>
+    <pre tabindex="0"><code>{`git clone ${repo}.git
+cd wdio-mobile-api-demo
+npm ci
+npm run test:api`}</code></pre>
+    <p>The <a href={`${repo}#prerequisites`}>README</a> covers the phone setup.</p>
+  </div></section>
+</Project>
+<style is:global>
+  .feature:has(.panel) { background: var(--deep); color: #fff; }
+</style>

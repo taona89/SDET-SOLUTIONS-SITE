@@ -1,0 +1,40 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const pages = ['', 'projects/mobile', 'projects/swagger-to-postman', 'projects/webdriverio', 'projects/playwright'];
+
+for (const path of pages) {
+  test.describe(`/${path}`, () => {
+    test.beforeEach(({ page }) => page.goto(path));
+
+    test('has no accessibility violations', async ({ page }) => {
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+    });
+
+    test('every link, file and image on this site resolves', async ({ page, request, baseURL }) => {
+      const targets = await page.$$eval('a[href], img[src]', (els) => els.map((e) => e.href || e.src));
+      for (const t of new Set(targets.filter((t) => t.startsWith(baseURL)))) {
+        const [address, hash] = t.split('#');
+        const res = await request.get(address);
+        expect(res.status(), t).toBe(200);
+        if (hash) expect(await res.text(), t).toContain(`id="${hash}"`);
+      }
+    });
+
+    test('fits a small phone', async ({ page }) => {
+      await page.setViewportSize({ width: 360, height: 740 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+    });
+  });
+}
+
+test('choosing a scenario changes the steps and both phones', async ({ page }) => {
+  await page.goto('');
+  await page.getByRole('button', { name: 'A swipe moves the carousel' }).click();
+  await expect(page.getByText('When I swipe the carousel left')).toBeVisible();
+  for (const platform of ['Android', 'iOS']) {
+    const shot = page.getByAltText(`A swipe moves the carousel, on ${platform}`);
+    await expect(shot).toBeVisible();
+    await expect.poll(() => shot.evaluate((i) => i.naturalWidth)).toBeGreaterThan(0);
+  }
+});

@@ -1,0 +1,68 @@
+---
+import Project from '../../layouts/Project.astro';
+import { url } from '../../data/site.js';
+const repo = 'https://github.com/taona89/swagger-to-postman-mcp';
+---
+<Project title="Swagger to Postman" repo={repo}
+  description="An MCP server and command-line tool that turns an API spec into a runnable Postman test suite."
+  lead="An MCP server and command-line tool that turns an API spec into a runnable Postman suite."
+  action="Download a generated suite" actionUrl={url('samples/Restful_Booker_Negative.postman_collection.json')}>
+  <div slot="feature">
+    <h2>From spec to tests</h2>
+    <div class="pair">
+      <div><h3>The spec says</h3>
+        <pre tabindex="0"><code>{`"/booking": {
+  "post": {
+    "summary": "CreateBooking",
+    "responses": {
+      "200": { "description":
+        "Booking created" },
+      "400": { "description":
+        "Bad request - invalid body" },
+      "422": { "description":
+        "... missing required fields" }
+    }
+  }
+}`}</code></pre></div>
+      <div><h3>The tool writes</h3>
+        <pre tabindex="0"><code>{`pm.test("[POSITIVE] POST /booking returns 200",
+  function () {
+    pm.expect(pm.response.code)
+      .to.be.oneOf([200]);
+});
+
+pm.test("[CONTRACT] Response body matches
+  the documented schema", function () {
+    pm.response.to.have
+      .jsonSchema(documented.schema);
+});`}</code></pre></div>
+    </div>
+    <p class="after">Both excerpts are shortened. The full output for this spec: <a href={url('samples/Restful_Booker_Positive.postman_collection.json')} download>8 positive requests</a>, <a href={url('samples/Restful_Booker_Negative.postman_collection.json')} download>45 negative requests</a>, <a href={url('samples/Restful_Booker_environment.json')} download>the environment</a> and <a href={url('samples/Restful_Booker_BDD.feature')} download>BDD scenarios</a>.</p>
+  </div>
+
+  <section><h2>The problem</h2><div>
+    <p>Writing API tests from a spec is slow and repetitive, so negative cases get skipped. Asking an AI to write them freehand is quick, but the results vary and nobody has tested the tests.</p>
+  </div></section>
+  <section><h2>What I built</h2><div>
+    <p>Six tools an AI assistant can call, and a command line for everyone else. The assistant chooses what to generate; fixed code writes the tests, so the same spec gives the same suite.</p>
+    <ul>
+      <li>Negative tests change exactly one thing per request</li>
+      <li>Updates and deletes only touch records the run created</li>
+      <li>The server reads and writes only in folders you allow</li>
+    </ul>
+  </div></section>
+  <section><h2>The evidence</h2><div>
+    <p>The repo’s 61 tests run the generated suites against a mock API. They must pass when it behaves and fail when it is deliberately broken. <a href={`${repo}/actions`}>CI</a> runs them on Linux, Windows and macOS.</p>
+  </div></section>
+  <section><h2>A hard lesson</h2><div>
+    <p>A spec is untrusted input. Text inside one could have ended up as code in a generated test, or steered the assistant reading it. Version 2 embeds spec text only as data, and refuses scripts that try to send their own requests.</p>
+  </div></section>
+  <section><h2>Run it</h2><div>
+    <p>You need Node.js 22 or newer.</p>
+    <pre tabindex="0"><code>{`git clone ${repo}.git
+cd swagger-to-postman-mcp
+npm ci
+node generate.js swagger/restful_booker.json ./generated`}</code></pre>
+    <p>The <a href={`${repo}#use-as-an-mcp-server`}>README</a> shows how to connect it to an AI assistant.</p>
+  </div></section>
+</Project>

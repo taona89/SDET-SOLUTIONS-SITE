@@ -1,0 +1,55 @@
+---
+import Project from '../../layouts/Project.astro';
+import { url, hasReport } from '../../data/site.js';
+const repo = 'https://github.com/taona89/wdio_boilerplate';
+const run = 'https://github.com/taona89/wdio_boilerplate/actions/runs/51033419562';
+const report = hasReport('webdriverio');
+---
+<Project title="WebdriverIO boilerplate" repo={repo}
+  description="A web test framework with self-healing locators, screenshot checks and a selector recorder."
+  lead="A web test framework that keeps running when a selector breaks, and tells you which one to fix."
+  action={report ? 'Open the full test report' : 'View the test run'} actionUrl={report ? url('reports/webdriverio/index.html') : run}>
+  <div slot="feature">
+    <h2>A broken selector, healed</h2>
+    <div class="pair">
+      <div><h3>Selectors, most stable first</h3>
+        <pre tabindex="0"><code>{`loginButton: [
+  '[data-test="login-button"]',
+  '#login-button',
+  'input[name="login-button"]',
+  "//input[@type='submit']",
+]`}</code></pre></div>
+      <div><h3>The log when the first one breaks</h3>
+        <pre tabindex="0"><code>{`[SelfHealing] Healed "Login button"
+using tier-1 selector #login-button
+(broken: [data-test="login-button"])`}</code></pre></div>
+    </div>
+    <p class="after">The test strips the attribute from the live page, then logs in anyway.</p>
+  </div>
+
+  <section><h2>The problem</h2><div>
+    <p>A developer renames one attribute and twenty tests fail. The product still works, but someone loses a morning proving it.</p>
+  </div></section>
+  <section><h2>What I built</h2><div>
+    <ul>
+      <li>Self-healing locators that log every heal, so the broken selector gets fixed rather than hidden</li>
+      <li>Screenshot checks on every scenario, with the difference attached to the report</li>
+      <li>A recorder that suggests selectors while you browse, each checked against the live page</li>
+      <li>An MCP server with 14 browser tools for AI assistants</li>
+    </ul>
+  </div></section>
+  <section><h2>The evidence</h2><div>
+    <p>All 13 scenarios pass in headless Chrome on Linux, <a href={run}>run on 22 December 2026</a>. They test Swag Labs, a public practice shop.</p>
+  </div></section>
+  <section><h2>A hard lesson</h2><div>
+    <p>The first CI run crashed before any test started. WebdriverIO had wrapped its workers in a virtual display that headless Chrome doesn’t need, and that cut them off from the main process. One setting turned it off.</p>
+  </div></section>
+  <section><h2>Run it</h2><div>
+    <p>You need Chrome and Node.js 20.17 or newer.</p>
+    <pre tabindex="0"><code>{`git clone ${repo}.git
+cd wdio_boilerplate
+npm install
+cp .env.example .env
+npm test`}</code></pre>
+  </div></section>
+</Project>

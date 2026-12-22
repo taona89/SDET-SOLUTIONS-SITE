@@ -1,0 +1,25 @@
+{
+  "name": "sdet-solutions-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of open-source test automation projects, with results from their latest CI runs.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "results": "node scripts/fetch-results.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/familjen-grotesk": "^5.3.1",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "allure-commandline": "^2.46.2"
+  }
+}

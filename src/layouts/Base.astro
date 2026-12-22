@@ -1,0 +1,92 @@
+---
+import '@fontsource-variable/familjen-grotesk';
+import { me, url } from '../data/site.js';
+const { title, description } = Astro.props;
+const image = new URL(url('preview.png'), Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="name" href={url()}>{me.name}</a>
+        <nav aria-label="Main">
+          <a href={url('#projects')}>Projects</a>
+          <a href={url('#about')}>About</a>
+          <a href={me.linkedin}>LinkedIn</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <p>{me.name}, Cape Town</p>
+        <p><a href={`mailto:${me.email}`}>{me.email}</a></p>
+        <p><a href={me.linkedin}>LinkedIn</a> <a href={me.github}>GitHub</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  /* Cobalt is the ground; orange is the test app's own colour, kept for results and actions. */
+  :root {
+    color-scheme: light;
+    --cobalt: #1b3bd1;
+    --deep: #0c1a5e;
+    --orange: #ff7a2e;
+    --peach: #ffe7d8;
+    --ink: #10163a;
+    --soft: #4a5074;
+    --line: #d5d9ea;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.6 'Familjen Grotesk Variable', system-ui, sans-serif; }
+  .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3 { line-height: 1.08; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(2.3rem, 5vw, 3.5rem); font-weight: 700; }
+  h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); font-weight: 700; }
+  h3 { font-size: 1.3rem; font-weight: 700; }
+  p, ul, ol, pre { margin: 0; }
+  p, li { max-width: 66ch; }
+  a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+  code, pre { font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; }
+  code { font-size: 0.9em; overflow-wrap: anywhere; }
+  pre { background: var(--deep); color: #e8ecff; padding: 20px 22px; border-radius: 10px; overflow-x: auto; font-size: 14px; line-height: 1.65; }
+  pre code { font-size: inherit; overflow-wrap: normal; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 12px; top: 12px; background: #fff; color: var(--ink); padding: 10px 14px; z-index: 2; }
+  .top { background: var(--cobalt); color: #fff; }
+  .top .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding-block: 14px; }
+  .top a { text-decoration: none; padding-block: 8px; display: inline-block; }
+  .top a:hover { text-decoration: underline; }
+  .name { font-weight: 700; font-size: 1.1rem; }
+  nav { display: flex; gap: 22px; }
+  .button { display: inline-block; background: var(--orange); color: var(--ink); font-weight: 650; text-decoration: none; padding: 11px 20px; border-radius: 8px; }
+  .button:hover { background: #ff9152; }
+  .links { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+  footer { background: var(--deep); color: #fff; margin-top: 0; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-block: 30px; }
+  footer a + a { margin-left: 18px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>

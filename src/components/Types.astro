@@ -1,0 +1,23 @@
+---
+// Test counts from `npx playwright test --list` and `--config=playwright.bdd.config.js --list`
+const repo = 'https://github.com/taona89/playwright_boilerplate/tree/master/';
+const types = [
+  { name: 'UI, 18 tests on 4 browsers', n: 72, path: 'tests' },
+  { name: 'API', n: 15, path: 'tests/api' },
+  { name: 'BDD scenarios', n: 12, path: 'features' },
+  { name: 'Accessibility', n: 5, path: 'tests/a11y' },
+  { name: 'Visual', n: 5, path: 'tests/visual' },
+  { name: 'Signed-in session', n: 3, path: 'tests/authenticated' },
+];
+---
+<ul>
+  {types.map((t) => (
+    <li><a href={repo + t.path}>{t.name}</a><span class="track"><span style={`width:${(t.n / 72) * 100}%`}></span></span><b>{t.n}</b></li>
+  ))}
+</ul>
+<style>
+  ul { list-style: none; padding: 0; display: grid; gap: 10px; width: 100%; }
+  li { display: grid; grid-template-columns: minmax(0, 11.5em) minmax(0, 1fr) 2em; gap: 12px; align-items: center; max-width: none; line-height: 1.25; }
+  .track span { display: block; height: 16px; background: var(--cobalt); border-radius: 3px; min-width: 4px; }
+  b { text-align: right; font-variant-numeric: tabular-nums; }
+</style>

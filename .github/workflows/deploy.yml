@@ -1,0 +1,70 @@
+name: Build, test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '20 4 * * *' # daily, to pick up new test results from the project repos
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      hosted: ${{ steps.pages.outputs.hosted }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4 # the Allure command line needs Java
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - name: Collect the latest test results
+        run: npm run results
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Test the site
+        run: npm test
+      - name: Check that GitHub Pages is on
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          hosted=$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages)
+          echo "hosted=$hosted" >> "$GITHUB_OUTPUT"
+          if [ "$hosted" != true ]; then
+            echo "::notice::Not deployed. Turn on hosting under Settings, Pages, Source: GitHub Actions."
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.hosted == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
