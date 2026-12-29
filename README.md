@@ -22,6 +22,12 @@ npx playwright install chromium
 npm test          # accessibility, links, small-screen layout, the scenario viewer
 ```
 
+## Tests before every deployment
+
+Every change is built and tested first. If a test fails, nothing is deployed and the live site stays as it was. After a deployment, every page is opened on the live site.
+
+New pages are tested without being listed anywhere. For each page the tests check accessibility, links, files and images, three screen sizes, script errors, the title and headings, unfinished text, and the way back home. A new feature needs its own test in `tests/`.
+
 ## Change it
 
 | To change | Edit |
