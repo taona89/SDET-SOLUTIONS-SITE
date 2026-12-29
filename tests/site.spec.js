@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { pages } from '../scripts/pages.mjs';
 
-const pages = ['', 'reports', 'projects/mobile', 'projects/swagger-to-postman', 'projects/webdriverio', 'projects/playwright', 'work/test-selection', 'work/api-errors', 'health-check'];
 
 for (const path of pages) {
   test.describe(`/${path}`, () => {
@@ -21,9 +21,33 @@ for (const path of pages) {
       }
     });
 
-    test('fits a small phone', async ({ page }) => {
-      await page.setViewportSize({ width: 360, height: 740 });
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+    for (const [device, width] of [['a small phone', 360], ['a tablet', 768], ['a laptop', 1280]]) {
+      test(`fits ${device}`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 800 });
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      });
+    }
+
+    test('loads without errors', async ({ page, baseURL }) => {
+      const problems = [];
+      page.on('pageerror', (e) => problems.push(e.message));
+      page.on('response', (r) => r.url().startsWith(baseURL) && r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
+      await page.reload({ waitUntil: 'load' });
+      expect(problems).toEqual([]);
+    });
+
+    test('has a title, a description, one main heading and no unfinished text', async ({ page }) => {
+      await expect(page).toHaveTitle(/Taona Gahadzikwa/);
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.{40,}/);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+      expect(await page.locator('body').innerText()).not.toMatch(/\bTODO\b|\bTBD\b|lorem ipsum|\[YOUR |\bundefined\b|\bNaN\b|\[object /i);
+    });
+
+    test('has the logo and a way back to the home page', async ({ page }) => {
+      const header = page.getByRole('banner');
+      await expect(header.locator('svg.logo')).toBeVisible();
+      await header.getByRole('link', { name: 'Home', exact: true }).click();
+      await expect(page).toHaveURL(/SDET-SOLUTIONS-SITE\/$/);
     });
   });
 }
@@ -68,4 +92,21 @@ test('the health check has its own page in the menu', async ({ page }) => {
     await page.goBack();
   }
   await expect(section.getByRole('link', { name: 'Request a health check' })).toHaveAttribute('href', /^mailto:taonagahadzikwa@gmail\.com\?subject=Test%20suite%20health%20check&body=/);
+});
+
+test('no link to GitHub is dead', async ({ page, request }) => {
+  test.setTimeout(120_000);
+  const links = new Set();
+  for (const path of pages) {
+    await page.goto(path);
+    for (const l of await page.$$eval('a[href^="https://github.com/"]', (els) => els.map((e) => e.href.split('#')[0]))) links.add(l);
+  }
+  expect(links.size).toBeGreaterThan(0);
+  const dead = [];
+  // Only a definite "not found" counts, so a GitHub outage or rate limit cannot block a deployment.
+  for (const link of links) {
+    const status = await request.get(link, { timeout: 15_000 }).then((r) => r.status(), () => 0);
+    if (status === 404 || status === 410) dead.push(`${status} ${link}`);
+  }
+  expect(dead).toEqual([]);
 });
