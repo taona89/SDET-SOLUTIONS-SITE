@@ -11,6 +11,15 @@ export const me = {
   github: 'https://github.com/taona89',
 };
 
+/** Opens an email to me with the subject, and optionally the first lines, filled in. */
+export const mail = (subject, body) =>
+  `mailto:${me.email}?subject=${encodeURIComponent(subject)}${body ? `&body=${encodeURIComponent(body)}` : ''}`;
+
+export const healthCheck = mail(
+  'Test suite health check',
+  'Hi Taona,\r\n\r\nWe would like a health check of our automated tests.\r\n\r\nTools we use:\r\nRoughly how many tests:\r\nWhat worries us most:\r\n',
+);
+
 export const day = (iso) =>
   new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 

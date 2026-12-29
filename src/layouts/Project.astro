@@ -2,12 +2,12 @@
 import Base from './Base.astro';
 import CiTag from '../components/CiTag.astro';
 import { url } from '../data/site.js';
-const { id, title, lead, description, repo, action, actionUrl } = Astro.props;
+const { id, title, lead, description, repo, action, actionUrl, back = ['All projects', '#projects'] } = Astro.props;
 ---
 <Base title={`${title}, by Taona Gahadzikwa`} description={description}>
   <div class="head">
     <div class="wrap">
-      <h1>{title}<CiTag id={id} name={title} /></h1>
+      <h1>{title}{id && <CiTag id={id} name={title} />}</h1>
       <p class="lead">{lead}</p>
       <p class="links">
         <a class="button" href={actionUrl} download={actionUrl.endsWith('.json')}>{action}</a>
@@ -17,7 +17,7 @@ const { id, title, lead, description, repo, action, actionUrl } = Astro.props;
   </div>
   <div class="feature"><div class="wrap"><slot name="feature" /></div></div>
   <div class="body wrap"><slot /></div>
-  <div class="wrap back"><a href={url('#projects')}>All projects</a></div>
+  <div class="wrap back"><a href={url(back[1])}>{back[0]}</a></div>
 </Base>
 <style is:global>
   .head { background: var(--cobalt); color: #fff; padding-block: clamp(28px, 5vw, 56px) clamp(36px, 5vw, 60px); }
@@ -28,6 +28,8 @@ const { id, title, lead, description, repo, action, actionUrl } = Astro.props;
   .feature .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .feature .pair h3 { margin-bottom: 10px; }
   .feature .after { margin-top: 22px; }
+  .results { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 40px; }
+  .results strong { display: block; font-size: 1.8rem; line-height: 1.15; letter-spacing: -0.02em; }
   .body { display: grid; gap: clamp(36px, 5vw, 56px); padding-block: clamp(40px, 6vw, 72px); }
   .body section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); gap: 12px 40px; }
   .body section > h2 { font-size: 1.5rem; }
@@ -35,5 +37,5 @@ const { id, title, lead, description, repo, action, actionUrl } = Astro.props;
   .body li + li { margin-top: 8px; }
   .body ul { padding-left: 1.15em; }
   .back { padding-bottom: 56px; }
-  @media (max-width: 760px) { .feature .pair, .body section { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .feature .pair, .body section, .results { grid-template-columns: minmax(0, 1fr); } }
 </style>
