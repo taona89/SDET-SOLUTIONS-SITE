@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/familjen-grotesk';
+import Logo from '../components/Logo.astro';
 import { me, url } from '../data/site.js';
 import visits from '../data/visits.json';
 const { title, description } = Astro.props;
@@ -27,8 +28,11 @@ const image = new URL(url('preview.png'), Astro.site);
     <a class="skip" href="#main">Skip to content</a>
     <header class="top">
       <div class="wrap">
-        <a class="name" href={url()}>{me.name}</a>
+        <a class="name" href={url()}><Logo />{me.name}</a>
         <nav aria-label="Main">
+          <a href={url()}>Home</a>
+          <a href={url('health-check')}>Health check</a>
+          <a href={url('#case-studies')}>Case studies</a>
           <a href={url('#projects')}>Projects</a>
           <a href={url('reports')}>Reports</a>
           <a href={url('#services')}>Services</a>
@@ -85,7 +89,8 @@ const image = new URL(url('preview.png'), Astro.site);
   .top .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding-block: 14px; }
   .top a { text-decoration: none; padding-block: 8px; display: inline-block; }
   .top a:hover { text-decoration: underline; }
-  .name { font-weight: 700; font-size: 1.1rem; }
+  .top .name { font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 12px; }
+  .name .logo { width: 42px; height: 42px; flex: none; }
   nav { display: flex; flex-wrap: wrap; gap: 0 clamp(12px, 3.4vw, 20px); }
   .button { display: inline-block; background: var(--orange); color: var(--ink); font-weight: 650; text-decoration: none; padding: 11px 20px; border-radius: 8px; }
   .button:hover { background: #ff9152; }

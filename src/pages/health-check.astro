@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, healthCheck } from '../data/site.js';
+---
+<Base title="Test suite health check, by Taona Gahadzikwa" description="A fixed-price review of your automated tests: which ones protect you, which ones don’t, and what to fix first.">
+  <section id="health-check">
+    <div class="offer"><div class="wrap">
+      <div class="pitch">
+        <h1>Your tests are green. Can you trust them?</h1>
+        <p>A test can pass and still approve a bug. I’m Taona, a test automation engineer in Cape Town with 15+ years in QA. I review your automated tests and tell you which ones protect you, which ones don’t, and what to fix first.</p>
+        <p class="links"><a class="button" href={healthCheck}>Request a health check</a> <a href={url('#case-studies')}>See two case studies</a></p>
+        <p class="terms">Fixed price, agreed before I start.</p>
+      </div>
+      <figure>
+        <figcaption>What a finding looks like <span>(a made-up example)</span></figcaption>
+        <p><strong>The rule</strong>Orders of $100 or more get 10% off.</p>
+        <div><strong>The code</strong><pre tabindex="0"><code>if (total &gt; 100) applyDiscount()</code></pre></div>
+        <div><strong>The test, which passes</strong><pre tabindex="0"><code>{`✓ expect(orderTotal(100)).toBe(100)`}</code></pre></div>
+        <p><strong>What’s wrong</strong>The code says “more than 100”, so a $100 order gets no discount. The customer should pay $90. The test copied the code’s answer, so it approves the bug.</p>
+      </figure>
+    </div></div>
+    <dl class="wrap">
+      <div><dt>What I check</dt><dd>What your tests really assert, important risks with no test, flaky tests, and what happens when a run fails.</dd></div>
+      <div><dt>What you get</dt><dd>A written report with findings like this one, in the order I’d fix them, and a one-hour call to go through it.</dd></div>
+      <div><dt>What I need</dt><dd>Read-only access to the test code, your latest CI results, and 30 minutes with someone who knows the product.</dd></div>
+    </dl>
+    <div class="wrap back"><a href={url()}>Back to home</a></div>
+  </section>
+</Base>
+<style>
+  .offer { background: var(--cobalt); color: #fff; padding-block: clamp(20px, 3vw, 36px) clamp(40px, 6vw, 72px); }
+  .offer .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 56px; align-items: center; }
+  .offer .links { margin-top: 28px; }
+  .offer .terms { margin-top: 14px; font-size: 15px; }
+  figure { margin: 0; background: var(--peach); color: var(--ink); border-radius: 10px; padding: 24px; display: grid; gap: 14px; }
+  figcaption { font-size: 1.3rem; font-weight: 700; line-height: 1.2; }
+  figcaption span { font-size: 1rem; font-weight: 400; }
+  figure strong { display: block; }
+  figure pre { margin-top: 4px; padding: 12px 16px; font-size: clamp(11.5px, 3.3vw, 14px); }
+  #health-check dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; padding-block: clamp(32px, 5vw, 56px); margin-inline: auto; }
+  #health-check dl div { display: block; background: none; padding: 16px 0 0; margin: 0; border-radius: 0; border-top: 2px solid var(--cobalt); }
+  #health-check dt { font-weight: 700; font-size: 1.15rem; }
+  #health-check dd { font-weight: 400; white-space: normal; margin-top: 4px; }
+  .pitch > * + * { margin-top: 20px; }
+  .pitch > p { font-size: 1.1rem; }
+  .pitch .terms { font-size: 15px; }
+  .back { padding-bottom: 56px; margin-inline: auto; }
+  dl { margin: 0; }
+  dd { margin-left: 0; }
+  @media (max-width: 820px) { .offer .wrap, #health-check dl { grid-template-columns: minmax(0, 1fr); } }
+</style>

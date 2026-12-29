@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const pages = ['', 'reports', 'projects/mobile', 'projects/swagger-to-postman', 'projects/webdriverio', 'projects/playwright'];
+const pages = ['', 'reports', 'projects/mobile', 'projects/swagger-to-postman', 'projects/webdriverio', 'projects/playwright', 'work/test-selection', 'work/api-errors', 'health-check'];
 
 for (const path of pages) {
   test.describe(`/${path}`, () => {
@@ -54,4 +54,18 @@ test('the services section lists every service and three ways to get in touch', 
   for (const name of ['Hire me for SDET consulting', 'Discuss an automation project', 'Request a technical demonstration']) {
     await expect(section.getByRole('link', { name })).toHaveAttribute('href', /^mailto:taonagahadzikwa@gmail\.com\?subject=/);
   }
+});
+
+test('the health check has its own page in the menu', async ({ page }) => {
+  await page.goto('');
+  await page.getByRole('navigation').getByRole('link', { name: 'Health check' }).click();
+  const section = page.locator('#health-check');
+  await expect(page).toHaveURL(/health-check/);
+  await expect(section.getByRole('heading', { level: 1 })).toHaveText('Your tests are green. Can you trust them?');
+  for (const name of ['Home', 'Back to home']) {
+    await page.getByRole('link', { name, exact: true }).click();
+    await expect(page).toHaveURL(/SDET-SOLUTIONS-SITE\/$/);
+    await page.goBack();
+  }
+  await expect(section.getByRole('link', { name: 'Request a health check' })).toHaveAttribute('href', /^mailto:taonagahadzikwa@gmail\.com\?subject=Test%20suite%20health%20check&body=/);
 });

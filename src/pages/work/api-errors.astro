@@ -1,0 +1,40 @@
+---
+import Project from '../../layouts/Project.astro';
+import { url, healthCheck } from '../../data/site.js';
+const repo = 'https://github.com/taona89/swagger-to-postman-mcp';
+---
+<Project title="26 server errors in four APIs" repo={repo} back={['Back to the case studies', '#case-studies']}
+  description="Case study: turning API specs into 2,576 test cases exposed 26 server errors in four open-source APIs."
+  lead="An API spec says what should be rejected. Few teams have time to test all of it. I built a tool that turns the spec into test cases, then ran it on four real servers."
+  action="Open a real results report" actionUrl={url('samples/Restful_Booker_results.html')}>
+  <div slot="feature">
+    <h2>The result</h2>
+    <ul class="results">
+      <li><strong>2,576</strong>test cases written from four API specs</li>
+      <li><strong>26</strong>server errors found</li>
+      <li><strong>1</strong>response that exposed a database column name</li>
+    </ul>
+  </div>
+  <section><h2>The problem</h2><div>
+    <p>Teams test that an API accepts good data. Checking that it refuses bad data is slow, repetitive work, so it gets skipped. Your customers and their systems then find the gaps for you.</p>
+  </div></section>
+  <section><h2>What I built</h2><div>
+    <p>A tool that reads the spec and turns its rules into test cases, one per row in an Excel file. Anyone on the team can read, change or add a case without writing code.</p>
+    <p>An AI assistant can choose what to generate, but fixed code writes the tests. The same spec always gives the same cases.</p>
+  </div></section>
+  <section><h2>What it found</h2><div>
+    <p>I ran it against the real server software of Restful Booker, Qdrant, Meilisearch and Gitea, installed on my own machine. Two examples from Restful Booker, a practice booking API:</p>
+    <ul>
+      <li>Leave out the price, and the server answers with an error of its own (500) instead of refusing the request</li>
+      <li>Send words where the price should be, and it accepts the booking</li>
+    </ul>
+    <p>In a live booking system, the second is the dangerous one. Nothing fails, and the bad data is already saved.</p>
+  </div></section>
+  <section><h2>What it doesn’t do</h2><div>
+    <p>A failed case means that the spec and the server disagree. Some are bugs. Others need better test data, or a correction to the spec. Someone still has to decide which is which.</p>
+  </div></section>
+  <section><h2>What would your API accept?</h2><div>
+    <p>A health check shows which rules your API tests cover and which ones nobody has tried to break.</p>
+    <p class="links"><a class="button" href={healthCheck}>Request a health check</a> <a href={url('projects/swagger-to-postman')}>See the tool</a></p>
+  </div></section>
+</Project>

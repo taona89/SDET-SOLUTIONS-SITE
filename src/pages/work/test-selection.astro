@@ -1,0 +1,40 @@
+---
+import Project from '../../layouts/Project.astro';
+import { url, healthCheck } from '../../data/site.js';
+const repo = 'https://github.com/taona89/playwright_boilerplate';
+---
+<Project title="Running 3 tests instead of 58" repo={repo} back={['Back to the case studies', '#case-studies']}
+  description="Case study: a free AI model and code tracing pick the tests a change needs. Checked on 12 known changes, it found all 77 affected tests."
+  lead="Most code changes affect a few tests, yet teams often wait for all of them. I built a way to run only the ones that matter, and it missed none across 12 changes I checked."
+  action="Open the real run" actionUrl="https://github.com/taona89/playwright_boilerplate/actions/runs/51054390900">
+  <div slot="feature">
+    <h2>The result</h2>
+    <ul class="results">
+      <li><strong>77 of 77</strong>affected tests found, across 12 known changes</li>
+      <li><strong>About 37 seconds</strong>to choose the tests for each change</li>
+      <li><strong>No cost per run</strong>and no API key: the model runs in Docker</li>
+    </ul>
+  </div>
+  <section><h2>The problem</h2><div>
+    <p>As a test suite grows, every pull request waits longer for it. People start merging before the results are in, and the tests stop protecting anything.</p>
+    <p>Running fewer tests is the obvious answer. It’s only safe if you can show that the ones you skipped didn’t matter.</p>
+  </div></section>
+  <section><h2>What failed first</h2><div>
+    <p>My first version asked an AI model about every test in turn. It took up to seven minutes and missed some tests it should have picked. That’s worse than running everything, because it looks safe.</p>
+  </div></section>
+  <section><h2>What worked</h2><div>
+    <p>I gave the AI one small job: read the change and name what it alters. Ordinary code then traces which tests reach those parts. Three safeguards sit around it:</p>
+    <ul>
+      <li>If the model fails, every test that could be affected runs</li>
+      <li>The full suite still runs after every merge</li>
+      <li>The choice is checked against changes where the right answer is already known</li>
+    </ul>
+  </div></section>
+  <section><h2>What it doesn’t do yet</h2><div>
+    <p>This suite is small, so choosing tests saves no time yet. The gain comes with suites that run for much longer. I’d measure yours before recommending it.</p>
+  </div></section>
+  <section><h2>Is your team waiting on tests?</h2><div>
+    <p>A health check shows where the time goes, and whether running fewer tests would be safe for you.</p>
+    <p class="links"><a class="button" href={healthCheck}>Request a health check</a> <a href={url('projects/playwright#ai')}>See how it’s built</a></p>
+  </div></section>
+</Project>
