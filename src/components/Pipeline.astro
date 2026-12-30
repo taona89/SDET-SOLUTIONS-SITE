@@ -1,0 +1,30 @@
+---
+import { me } from '../data/site.js';
+---
+<div class="pipeline">
+  <div class="wrap">
+    <div>
+      <h2>Change a test, and the proof updates itself</h2>
+      <p>Every project here runs in CI. A change to the test code starts the run, and the result ends up on this site, pass or fail.</p>
+      <p><a href={`${me.github}/SDET-SOLUTIONS-SITE`}>How it’s built</a></p>
+    </div>
+    <ol>
+      <li><strong>Test code changes</strong>A push or pull request to the project’s repo.</li>
+      <li><strong>CI runs the suite</strong>GitHub Actions, on fresh machines. For Playwright pull requests, AI picks which tests.</li>
+      <li><strong>Results are published</strong>Allure results, with steps and any screenshots.</li>
+      <li><strong>This site rebuilds</strong>Checked every hour: new reports, dates and CI status.</li>
+    </ol>
+  </div>
+</div>
+<style>
+  .pipeline { background: var(--peach); padding-block: clamp(44px, 6vw, 72px); }
+  .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; align-items: center; }
+  p { margin-top: 16px; }
+  ol { list-style: none; padding: 0; counter-reset: step; }
+  li { counter-increment: step; position: relative; padding: 0 0 24px 56px; line-height: 1.45; }
+  li:last-child { padding-bottom: 0; }
+  li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--cobalt); color: #fff; font-weight: 700; z-index: 1; }
+  li:not(:last-child)::after { content: ''; position: absolute; left: 17px; top: 36px; bottom: 0; width: 2px; background: var(--cobalt); }
+  li strong { display: block; font-size: 1.15rem; }
+  @media (max-width: 820px) { .wrap { grid-template-columns: minmax(0, 1fr); } }
+</style>

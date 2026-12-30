@@ -29,18 +29,34 @@ const image = new URL(url('preview.png'), Astro.site);
     <header class="top">
       <div class="wrap">
         <a class="name" href={url()}><Logo />{me.name}</a>
-        <nav aria-label="Main">
+        <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav" aria-label="Main">
           <a href={url()}>Home</a>
           <a href={url('health-check')}>Health check</a>
+          <a href={url('#services')}>Services</a>
+          <a href={url('#skills')}>Skills</a>
           <a href={url('#case-studies')}>Case studies</a>
           <a href={url('#projects')}>Projects</a>
           <a href={url('reports')}>Reports</a>
-          <a href={url('#services')}>Services</a>
           <a href={url('#about')}>About</a>
           <a href={me.linkedin}>LinkedIn</a>
         </nav>
       </div>
     </header>
+    <script is:inline>
+      // Without this script the whole menu simply stays visible.
+      (() => {
+        const header = document.querySelector('.top');
+        const button = header.querySelector('.menu');
+        const show = (open) => button.setAttribute('aria-expanded', open);
+        header.classList.add('ready');
+        button.addEventListener('click', () => show(button.getAttribute('aria-expanded') !== 'true'));
+        header.querySelector('nav').addEventListener('click', (e) => e.target.closest('a') && show(false));
+        header.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') { show(false); button.focus(); }
+        });
+      })();
+    </script>
     <main id="main"><slot /></main>
     <footer>
       <div class="wrap">
@@ -67,7 +83,7 @@ const image = new URL(url('preview.png'), Astro.site);
     --line: #d5d9ea;
   }
   * { box-sizing: border-box; min-width: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
   body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.6 'Familjen Grotesk Variable', system-ui, sans-serif; }
   .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
   h1, h2, h3 { line-height: 1.08; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
@@ -84,14 +100,22 @@ const image = new URL(url('preview.png'), Astro.site);
   pre { background: var(--deep); color: #e8ecff; padding: 20px 22px; border-radius: 10px; overflow-x: auto; font-size: 14px; line-height: 1.65; }
   pre code { font-size: inherit; overflow-wrap: normal; }
   .skip { position: absolute; left: -999px; }
-  .skip:focus { left: 12px; top: 12px; background: #fff; color: var(--ink); padding: 10px 14px; z-index: 2; }
-  .top { background: var(--cobalt); color: #fff; }
+  .skip:focus { left: 12px; top: 12px; background: #fff; color: var(--ink); padding: 10px 14px; z-index: 4; }
+  .top { background: var(--cobalt); color: #fff; position: sticky; top: 0; z-index: 3; }
+  .top:not(.ready) { position: static; }
   .top .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding-block: 14px; }
   .top a { text-decoration: none; padding-block: 8px; display: inline-block; }
   .top a:hover { text-decoration: underline; }
   .top .name { font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 12px; }
   .name .logo { width: 42px; height: 42px; flex: none; }
-  nav { display: flex; flex-wrap: wrap; gap: 0 clamp(12px, 3.4vw, 20px); }
+  nav { display: flex; flex-wrap: wrap; gap: 0 clamp(12px, 1.8vw, 20px); }
+  .menu { display: none; font: inherit; font-weight: 650; color: #fff; background: none; border: 2px solid #ffffff80; border-radius: 8px; padding: 7px 16px; cursor: pointer; }
+  @media (max-width: 960px) {
+    .ready .menu { display: block; }
+    .ready nav { display: none; flex-basis: 100%; }
+    .ready .menu[aria-expanded='true'] + nav { display: grid; max-height: calc(100dvh - 84px); overflow-y: auto; }
+    .ready nav a { padding-block: 10px; border-top: 1px solid #ffffff40; font-size: 1.1rem; }
+  }
   .button { display: inline-block; background: var(--orange); color: var(--ink); font-weight: 650; text-decoration: none; padding: 11px 20px; border-radius: 8px; }
   .button:hover { background: #ff9152; }
   .links { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }

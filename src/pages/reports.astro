@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Pipeline from '../components/Pipeline.astro';
 import CiTag from '../components/CiTag.astro';
 import { me, day, report } from '../data/site.js';
 
@@ -39,6 +40,7 @@ const projects = [
       </section>
     ))}
   </div>
+  <Pipeline />
 </Base>
 <style>
   .head { background: var(--cobalt); color: #fff; padding-block: clamp(28px, 5vw, 56px); }
