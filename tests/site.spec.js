@@ -53,7 +53,7 @@ for (const path of pages) {
 }
 
 test('choosing a scenario changes the steps and both phones', async ({ page }) => {
-  await page.goto('');
+  await page.goto('projects/mobile');
   await page.getByRole('button', { name: 'A swipe moves the carousel' }).click();
   await expect(page.getByText('When I swipe the carousel left')).toBeVisible();
   for (const platform of ['Android', 'iOS']) {
@@ -75,6 +75,7 @@ test('the services section lists every service and three ways to get in touch', 
   const section = page.locator('#services');
   await expect(section.getByRole('heading', { name: 'SDET Consulting Services' })).toBeInViewport();
   await expect(section.getByRole('listitem')).toHaveCount(7);
+  await expect(section.getByRole('listitem').getByRole('link')).toHaveCount(7);
   for (const name of ['Hire me for SDET consulting', 'Discuss an automation project', 'Request a technical demonstration']) {
     await expect(section.getByRole('link', { name })).toHaveAttribute('href', /^mailto:taonagahadzikwa@gmail\.com\?subject=/);
   }
@@ -109,4 +110,46 @@ test('no link to GitHub is dead', async ({ page, request }) => {
     if (status === 404 || status === 410) dead.push(`${status} ${link}`);
   }
   expect(dead).toEqual([]);
+});
+
+for (const [device, size] of [['a phone', { width: 390, height: 844 }], ['a laptop', { width: 1280, height: 800 }]]) {
+  test(`the first screen on ${device} says what I do and how to hire me`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto('');
+    await expect(page.getByText('I build and fix test automation for web, mobile and APIs.')).toBeInViewport({ ratio: 1 });
+    const hire = page.getByRole('link', { name: 'Hire me', exact: true });
+    await expect(hire).toBeInViewport({ ratio: 1 });
+    await expect(hire).toHaveAttribute('href', /^mailto:taonagahadzikwa@gmail\.com\?subject=/);
+  });
+
+  test(`the menu stays on screen while scrolling on ${device}`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.goto('');
+    await page.locator('#about').scrollIntoViewIfNeeded();
+    await expect(page.getByRole('banner')).toBeInViewport({ ratio: 1 });
+  });
+}
+
+test('the phone menu opens, goes to a section and closes', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('');
+  const button = page.getByRole('button', { name: 'Menu' });
+  const nav = page.getByRole('navigation');
+  await expect(nav).toBeHidden();
+  await button.click();
+  await expect(nav.getByRole('link')).toHaveCount(9);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(nav).toBeHidden();
+  await expect(button).toBeFocused();
+  await button.click();
+  await nav.getByRole('link', { name: 'Skills' }).click();
+  await expect(nav).toBeHidden();
+  await expect(page.getByRole('heading', { name: 'Skills' })).toBeInViewport({ ratio: 1 });
+});
+
+test('services and skills come before the case studies and projects', async ({ page }) => {
+  await page.goto('');
+  const order = await page.$$eval('main section[id]', (els) => els.map((e) => e.id));
+  expect(order.slice(0, 4)).toEqual(['services', 'skills', 'case-studies', 'projects']);
 });

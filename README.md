@@ -35,6 +35,7 @@ New pages are tested without being listed anywhere. For each page the tests chec
 | Name, email, LinkedIn | `src/data/site.js` |
 | Home page | `src/pages/index.astro` |
 | A project page | `src/pages/projects/` |
+| Skills | `src/data/skills.js` |
 | Scenarios in the phone viewer | `src/data/scenarios.js` |
 | Colours and type | `src/layouts/Base.astro` |
 

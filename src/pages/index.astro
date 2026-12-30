@@ -1,64 +1,80 @@
 ---
 import Base from '../layouts/Base.astro';
 import AiPicture from '../components/AiPicture.astro';
-import Phones from '../components/Phones.astro';
 import Logo from '../components/Logo.astro';
 import CiTag from '../components/CiTag.astro';
 import Types from '../components/Types.astro';
 import { me, url, mail } from '../data/site.js';
+import { skills } from '../data/skills.js';
 import mobile from '../data/mobile.json';
 
 const services = [
-  { name: 'Test automation framework development', proof: 'Playwright boilerplate', page: 'projects/playwright' },
-  { name: 'Legacy automation framework modernisation' },
-  { name: 'API and microservices test automation', proof: 'Swagger to Postman', page: 'projects/swagger-to-postman' },
-  { name: 'Mobile automation across Android and iOS', proof: 'Mobile and API suite', page: 'projects/mobile' },
-  { name: 'AI-powered test generation and maintenance', proof: 'WebdriverIO boilerplate', page: 'projects/webdriverio' },
-  { name: 'CI/CD quality engineering implementation', proof: 'AI test selection', page: 'projects/playwright#ai' },
-  { name: 'Test strategy and automation architecture' },
+  { name: 'Test automation framework development', proof: 'See it in Playwright boilerplate', page: 'projects/playwright' },
+  { name: 'Legacy automation framework modernisation', proof: 'Start with a health check', page: 'health-check' },
+  { name: 'API and microservices test automation', proof: 'See it in Swagger to Postman', page: 'projects/swagger-to-postman' },
+  { name: 'Mobile automation across Android and iOS', proof: 'See it in Mobile and API suite', page: 'projects/mobile' },
+  { name: 'AI-powered test generation and maintenance', proof: 'See it in WebdriverIO boilerplate', page: 'projects/webdriverio' },
+  { name: 'CI/CD quality engineering implementation', proof: 'See it in AI test selection', page: 'projects/playwright#ai' },
+  { name: 'Test strategy and automation architecture', proof: 'Start with a health check', page: 'health-check' },
 ];
 ---
-<Base title="Taona Gahadzikwa, test automation" description="A free AI model in Docker picks the tests each change needs. Open-source test automation for web, mobile and API, each with real test runs.">
+<Base title="Taona Gahadzikwa, test automation" description="I build and fix test automation for web, mobile and APIs. 15+ years in QA, based in Cape Town and available remotely, with open-source projects and real test runs.">
+  <div class="who">
+    <div class="wrap">
+      <div>
+        <p class="promise">I build and fix test automation for web, mobile and APIs.</p>
+        <p>15+ years in QA. Based in Cape Town (UTC+2), available remotely.</p>
+      </div>
+      <p class="links"><a class="button" href={mail('SDET consulting')}>Hire me</a> <a href="#services">See my services</a></p>
+    </div>
+  </div>
+
   <div class="hero" id="ai">
     <div class="wrap">
       <div class="pitch">
         <h1>Open Source AI selecting tests to run in CI Docker container</h1>
-        <p>I’m Taona, a test automation engineer in Cape Town with 15+ years in QA. This is my latest project: an open AI model reads a code change in Docker, and only the tests it affects run.</p>
+        <p>My latest project: an open AI model reads a code change in Docker, and only the tests it affects run.</p>
         <ul>
           <li><strong>No API key.</strong> The model runs beside the tests, so there’s no account and no cost per run.</li>
           <li><strong>Checked, not trusted.</strong> Across 12 known changes it found all 77 affected tests.</li>
           <li><strong>A safety net.</strong> The full suite still runs after every merge.</li>
         </ul>
-        <pre tabindex="0"><code>docker compose run --rm tests</code></pre>
         <p class="links"><a class="button" href={url('projects/playwright#ai')}>See how it works</a> <a href="https://github.com/taona89/playwright_boilerplate/actions/runs/51054390900">Open the real run</a></p>
       </div>
       <AiPicture />
     </div>
   </div>
 
-  <section id="viewer">
+  <section id="services">
     <div class="wrap">
-      <div class="intro">
-        <h2>Test automation you can check for yourself</h2>
-        <p>Every project here is open source and links to its own test runs. Pick a scenario and see the same test on Android and iOS.</p>
-      </div>
-      <Phones />
+      <h2>SDET Consulting Services</h2>
+      <p class="start">Not sure where to start? <a href={url('health-check')}>A test suite health check</a> shows what to fix first.</p>
+      <ul>
+        {services.map((s) => (
+          <li><strong>{s.name}</strong><a href={url(s.page)}>{s.proof}</a></li>
+        ))}
+      </ul>
+      <p class="links">
+        <a class="button" href={mail('SDET consulting')}>Hire me for SDET consulting</a>
+        <a href={mail('Automation project')}>Discuss an automation project</a>
+        <a href={mail('Technical demonstration')}>Request a technical demonstration</a>
+      </p>
+      <p class="address">These open an email to {me.email}. You can also <a href={me.linkedin}>message me on LinkedIn</a>.</p>
     </div>
   </section>
 
-  <section id="pipeline">
+  <section id="skills">
     <div class="wrap">
-      <div>
-        <h2>Change a test, and the proof updates itself</h2>
-        <p>Every project here runs in CI. A change to the test code starts the run, and the result ends up on this site, pass or fail.</p>
-        <p class="links"><a class="button" href={url('reports')}>See the latest reports</a> <a href={`${me.github}/SDET-SOLUTIONS-SITE`}>How it’s built</a></p>
-      </div>
-      <ol>
-        <li><strong>Test code changes</strong>A push or pull request to the project’s repo.</li>
-        <li><strong>CI runs the suite</strong>GitHub Actions, on fresh machines. For Playwright pull requests, AI picks which tests.</li>
-        <li><strong>Results are published</strong>Allure results, with steps and any screenshots.</li>
-        <li><strong>This site rebuilds</strong>Checked every hour: new reports, dates and CI status.</li>
-      </ol>
+      <h2>Skills</h2>
+      <p>Each link opens work that shows the skill. The rest I’ve used at work, not in a project here.</p>
+      <dl>
+        {skills.map((g) => (
+          <div>
+            <dt>{g.area}</dt>
+            {g.items.map(([name, page]) => <dd>{page ? <a href={url(page)}>{name}</a> : <>{name} <span>(at work)</span></>}</dd>)}
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 
@@ -121,21 +137,13 @@ used    #login-button</code></pre>
     </div>
   </section>
 
-  <section id="services">
+  <section id="proof">
     <div class="wrap">
-      <h2>SDET Consulting Services</h2>
-      <p class="start">Not sure where to start? <a href={url('health-check')}>A test suite health check</a> shows what to fix first.</p>
-      <ul>
-        {services.map((s) => (
-          <li><strong>{s.name}</strong>{s.page && <a href={url(s.page)}>See it in {s.proof}</a>}</li>
-        ))}
-      </ul>
-      <p class="links">
-        <a class="button" href={mail('SDET consulting')}>Hire me for SDET consulting</a>
-        <a href={mail('Automation project')}>Discuss an automation project</a>
-        <a href={mail('Technical demonstration')}>Request a technical demonstration</a>
-      </p>
-      <p class="address">These open an email to {me.email}. You can also <a href={me.linkedin}>message me on LinkedIn</a>.</p>
+      <h2>Test automation you can check for yourself</h2>
+      <div>
+        <p>Every project here is open source and runs in CI. The results land on this site, pass or fail.</p>
+        <p class="links"><a class="button" href={url('reports')}>See the latest reports</a> <a href={url('projects/mobile')}>See one test on Android and iOS</a></p>
+      </div>
     </div>
   </section>
 
@@ -154,19 +162,18 @@ used    #login-button</code></pre>
       <h2>About me</h2>
       <div>
         <p>I build test frameworks for web, mobile and APIs, and the tools that help teams write tests faster. Lately that means MCP servers: small programs that let an AI assistant do real testing work, with limits on what it can touch.</p>
-        <p>I hold ISTQB Foundation Level and Microsoft certifications, and a B.Com in Information Systems and Economics from Rhodes University. I work in English, Shona and Ndebele.</p>
+        <p>I hold ISTQB Foundation Level and Microsoft certifications, and a B.Com in Information Systems and Economics from Rhodes University. I’m based in Cape Town and available remotely, in English, Shona and Ndebele.</p>
         <p class="links"><a class="button" href={me.linkedin}>Message me on LinkedIn</a> <a href={`mailto:${me.email}`}>{me.email}</a></p>
       </div>
     </div>
   </section>
 </Base>
 <style>
-  .hero { background: var(--cobalt); color: #fff; padding-block: clamp(20px, 3vw, 36px) clamp(40px, 6vw, 72px); }
+  .hero { background: var(--cobalt); color: #fff; padding-block: clamp(32px, 4.5vw, 56px) clamp(40px, 6vw, 72px); }
   .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px 56px; align-items: center; }
   .pitch > * + * { margin-top: 20px; }
   .pitch > p { font-size: 1.1rem; }
   .pitch ul { list-style: none; padding: 0; display: grid; gap: 12px; }
-  .pitch pre { background: var(--deep); font-size: 16px; }
   #unfiltered { background: #17140c; color: #fff; padding-block: clamp(36px, 5vw, 60px); }
   #unfiltered .wrap { display: flex; align-items: center; gap: 24px 36px; }
   #unfiltered :global(.logo) { width: clamp(84px, 12vw, 140px); flex: none; }
@@ -177,18 +184,21 @@ used    #login-button</code></pre>
   .cases a { background: var(--deep); color: #fff; border-radius: 10px; padding: 28px; text-decoration: none; display: grid; gap: 10px; align-content: start; }
   .cases a:hover strong { text-decoration-thickness: 3px; }
   .cases strong { font-size: 1.6rem; line-height: 1.12; letter-spacing: -0.02em; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-  #viewer { background: var(--deep); color: #fff; padding-block: clamp(44px, 6vw, 72px); }
-  .intro { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 2fr); gap: 16px 32px; align-items: end; margin-bottom: clamp(28px, 4vw, 44px); }
-  #pipeline { background: var(--peach); padding-block: clamp(44px, 6vw, 72px); }
-  #pipeline .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; align-items: center; }
-  #pipeline p { margin-top: 16px; }
-  #pipeline .links { margin-top: 24px; }
-  #pipeline ol { list-style: none; padding: 0; counter-reset: step; }
-  #pipeline li { counter-increment: step; position: relative; padding: 0 0 24px 56px; line-height: 1.45; }
-  #pipeline li:last-child { padding-bottom: 0; }
-  #pipeline li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--cobalt); color: #fff; font-weight: 700; z-index: 1; }
-  #pipeline li:not(:last-child)::after { content: ''; position: absolute; left: 17px; top: 36px; bottom: 0; width: 2px; background: var(--cobalt); }
-  #pipeline li strong { display: block; font-size: 1.15rem; }
+  .who { background: var(--deep); color: #fff; padding-block: 22px; }
+  .who .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; }
+  .promise { font-size: clamp(1.25rem, 2.4vw, 1.6rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+  .promise + p { margin-top: 4px; }
+  #skills { padding-block: clamp(48px, 7vw, 80px) 0; }
+  #skills h2 + p { margin-top: 14px; }
+  #skills dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 32px; margin-top: 28px; }
+  #skills dl div { display: block; background: none; padding: 14px 0 0; margin: 0; border-radius: 0; border-top: 2px solid var(--cobalt); }
+  #skills dt { font-weight: 700; font-size: 1.15rem; margin-bottom: 4px; }
+  #skills dd { font-weight: 400; white-space: normal; line-height: 1.35; padding-block: 5px; }
+  #skills dd a { color: var(--cobalt); }
+  #skills dd span { color: var(--soft); }
+  #proof { background: var(--peach); padding-block: clamp(40px, 6vw, 64px); }
+  #proof .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 56px; align-items: center; }
+  #proof .links { margin-top: 22px; }
   #projects { padding-block: clamp(48px, 7vw, 88px); }
   article { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 56px; align-items: center; padding-block: 36px; border-bottom: 1px solid var(--line); }
   article:last-child { border: 0; padding-bottom: 0; }
@@ -201,7 +211,7 @@ used    #login-button</code></pre>
   dl div:last-child { border-radius: 0 0 10px 10px; }
   dl div + div { margin-top: 2px; }
   dd { margin: 0; font-weight: 700; white-space: nowrap; }
-  #services { background: var(--cobalt); color: #fff; padding-block: clamp(48px, 7vw, 80px); }
+  #services { background: var(--deep); color: #fff; padding-block: clamp(48px, 7vw, 80px); }
   #services ul { list-style: none; padding: 0; margin-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
   #services li { padding-block: 16px; border-top: 1px solid #ffffff40; max-width: none; line-height: 1.4; }
   #services li strong { display: block; font-size: 1.15rem; }
@@ -212,5 +222,5 @@ used    #login-button</code></pre>
   #about .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.3fr); gap: 16px 40px; }
   #about p + p { margin-top: 16px; }
   #about .links { margin-top: 26px; }
-  @media (max-width: 820px) { .hero .wrap, .intro, article, #about .wrap, #pipeline .wrap, #services ul, .cases { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 820px) { .hero .wrap, article, #about .wrap, #proof .wrap, #services ul, .cases { grid-template-columns: minmax(0, 1fr); } #skills dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
